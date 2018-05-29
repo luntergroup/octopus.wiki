@@ -1,1 +1,1 @@
-![Octopus Logo](logo.png)
+![](https://github.com/luntergroup/octopus/blob/develop/logo.png)
