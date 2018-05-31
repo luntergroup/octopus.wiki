@@ -90,7 +90,7 @@ rtg vcfeval -t ~/reference/hs37d5_sdf \
             -b ~/vcf/giab/HG001_GRCh37_truth.vcf.gz \
             --evaluation-regions ~/vcf/giab/HG001_GRCh37_hiconf.bed \
             -c ~/vcf/NA12878.platinum.b37.octopus.legacy.vcf.gz \
-            -o ~/benchmarks/NA12878.platinum.b37.octopus.eval \
+            -o ~/eval/NA12878.platinum.b37.octopus.eval \
             --ref-overlap -f QUAL
 ```
 
