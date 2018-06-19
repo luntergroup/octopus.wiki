@@ -1,3 +1,7 @@
+#### Summary
+
+The **population** calling model is for jointly calling germline variation in small cohorts of samples with known ploidy but unknown pedigree structure. 
+
 #### Usage
 
 Multiple samples from the same population, without pedigree information, can be called jointly:
