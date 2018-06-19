@@ -28,4 +28,18 @@ Be aware that without a normal sample, somatic mutation classification power is 
 
 #### Performance considerations
 
-The number of genotypes considered by the model (controlled with `--max-genotype`) has a significant impact on overall runtime.
+* The number of genotypes considered by the model `--max-genotype` has a significant impact on overall runtime.
+* The parameter `--max-somatic-haplotypes` controls the maximum number of unique segregating somatic haplotypes to be modelled. There must be at-least one somatic haplotype, but adding more can resolve somatic mutations falling on different germline haplotypes or multiple distinct haplotypes due to sub clonal evolution. 
+
+#### VCF output
+
+Since both germline and somatic variants are called, somatic mutations are tagged with the `SOMATIC` INFO field. The FORMAT `GT` field always puts somatic alleles after germline alleles. For example, two segregating somatic haplotypes in a diploid sample would be represented like:
+
+```
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	NA12878
+1	100	.	A	C	.	.	SOMATIC	GT:PS	0|0|0|1:100
+1	150	.	G	T	.	.	.	GT:PS	1|0|1|0:100
+1	200	.	A	AC	.	.	SOMATIC	GT:PS	0|0|1|0:100
+```
+
+The last two columns in the `GT` fields are the somatic haplotypes; the somatic mutations `A>C` and `A>AC` are phased on different haplotypes, and the somatic mutation `A>AC` is phased with the germline variant `G>T`.
