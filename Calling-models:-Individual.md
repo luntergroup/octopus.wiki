@@ -1,3 +1,7 @@
+#### Summary
+
+The **individual** calling model is used to call germline variants in a single sample of known ploidy. It is the simplest model.
+
 #### Usage
 
 If the file `NA12878.bam` contains a single sample, to call germline variants in all regions use:
