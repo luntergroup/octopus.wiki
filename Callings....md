@@ -1,0 +1,5 @@
+1. [Germline variants in individuals](https://github.com/luntergroup/octopus/wiki/Calling:-Germline-variants-in-individuals)
+2. [Germline variants in cohorts](https://github.com/luntergroup/octopus/wiki/Calling:-Germline-variants-in-cohorts)
+3. [De novo mutations in trios](https://github.com/luntergroup/octopus/wiki/Calling:-De-novo-mutations-in-trios)
+4. [Somatic mutations in tumours](https://github.com/luntergroup/octopus/wiki/Calling:-Somatic-mutations-in-tumours)
+5. [Variants in mixed haploid samples](https://github.com/luntergroup/octopus/wiki/Calling:-Variants-in-mixed-haploid-samples)
