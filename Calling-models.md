@@ -1,0 +1,5 @@
+1. [Individual](https://github.com/luntergroup/octopus/wiki/Calling-models:-Individual)
+2. [Population](https://github.com/luntergroup/octopus/wiki/Calling-models:-Population)
+3. [Trio](https://github.com/luntergroup/octopus/wiki/Calling-models:-Trio)
+4. [Cancer](https://github.com/luntergroup/octopus/wiki/Calling-models:-Cancer)
+5. [Polyclone](https://github.com/luntergroup/octopus/wiki/Calling-models:-Polyclone)
