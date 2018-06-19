@@ -1,0 +1,8 @@
+1. [Call germline variants in an individual](https://github.com/luntergroup/octopus/wiki/How-to:-Call-germline-variants-in-an-individual)
+2. [Call targeted regions](https://github.com/luntergroup/octopus/wiki/How-to:-Call-targeted-regions)
+3. [Call de novo mutations in a trio](https://github.com/luntergroup/octopus/wiki/How-to:-Call-de-novo-mutations-in-a-trio)
+4. [Call somatic mutations in tumours](https://github.com/luntergroup/octopus/wiki/How-to:-Call-somatic-mutations-in-tumours)
+5. [Call variants in mixed haploid samples](https://github.com/luntergroup/octopus/wiki/How-to:-Call-variants-in-mixed-haploid-samples)
+6. [Jointly call germline variants](https://github.com/luntergroup/octopus/wiki/How-to:-Jointly-call-germline-variants)
+7. [Use multiple threads](https://github.com/luntergroup/octopus/wiki/How-to:-Use-multiple-threads)
+8. [Make evidence BAMs](https://github.com/luntergroup/octopus/wiki/How-to:-Make-evidence-BAMs)
