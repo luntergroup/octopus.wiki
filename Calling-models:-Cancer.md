@@ -1,3 +1,7 @@
+#### Summary
+
+The **cancer** calling model is for calling germline variation and somatic mutations in tumours. The model can jointly genotype multiple tumours from the same individual, and make use of a normal sample for improved classification power.
+
 #### Usage: tumour-normal pairs
 
 To call germline and somatic mutations in a paired tumour-normal sample, just specify which sample is the normal (`--normal-sample`; `-N`):
