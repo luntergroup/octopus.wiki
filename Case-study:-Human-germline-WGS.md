@@ -1,5 +1,3 @@
-# Human germline WGS
-
 This case study looks at whole-genome germline variant calling in a single individual (NA12878).
 
 ### Download data files
