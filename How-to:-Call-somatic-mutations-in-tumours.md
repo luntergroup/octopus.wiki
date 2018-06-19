@@ -1,0 +1,19 @@
+To call germline and somatic mutations in a paired tumour-normal sample, just specify which sample is the normal (`--normal-sample`; `-N`):
+
+```shell
+$ octopus -R hs37d5.fa -I normal.bam tumour.bam --normal-sample NORMAL
+```
+ 
+It is also possible to genotype multiple tumours from the same individual jointly:
+
+```shell
+$ octopus -R hs37d5.fa -I normal.bam tumourA.bam tumourB.bam --normal-sample NORMAL
+```
+
+If a normal sample is not present the cancer calling model must be invoked explicitly:
+
+```shell
+$ octopus -R hs37d5.fa -I tumour1.bam tumour2.bam -C cancer
+```
+
+Be aware that without a normal sample, somatic mutation classification power is significantly reduced.
