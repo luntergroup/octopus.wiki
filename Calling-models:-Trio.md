@@ -1,3 +1,7 @@
+#### Summary
+
+The **trio** calling model is for calling germline variation and _de novo_ mutations in parent-offspring trios.
+
 #### Usage
 
 To call germline and de novo mutations in a trio, either specify both maternal (`--maternal-sample`; `-M`) and paternal (`--paternal-sample`; `-F`) samples:
