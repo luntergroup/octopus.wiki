@@ -10,7 +10,7 @@
     * [Trio](https://github.com/luntergroup/octopus/wiki/Calling-models:-Trio)
     * [Cancer](https://github.com/luntergroup/octopus/wiki/Calling-models:-Cancer)
     * [Polyclone](https://github.com/luntergroup/octopus/wiki/Calling-models:-Polyclone)
-  * [How to...](https://github.com/luntergroup/octopus/wiki/How-to...)
+  * [How to](https://github.com/luntergroup/octopus/wiki/How-to)
     * [Call targeted regions](https://github.com/luntergroup/octopus/wiki/How-to:-Call-targeted-regions)
     * [Use multiple threads](https://github.com/luntergroup/octopus/wiki/How-to:-Use-multiple-threads)
     * [Make evidence BAMs](https://github.com/luntergroup/octopus/wiki/How-to:-Make-evidence-BAMs)
