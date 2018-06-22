@@ -19,3 +19,4 @@
     * [Human germline WGS](https://github.com/luntergroup/octopus/wiki/Case-study:-Human-germline-WGS)
     * [Bacteria WGS](https://github.com/luntergroup/octopus/wiki/Case-study:-Bacteria-WGS)
   * [VCF format](https://github.com/luntergroup/octopus/wiki/VCF-format)
+  * [Variant filtering](https://github.com/luntergroup/octopus/wiki/Variant-filtering)
