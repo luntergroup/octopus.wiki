@@ -15,6 +15,7 @@
     * [Use multiple threads](https://github.com/luntergroup/octopus/wiki/How-to:-Use-multiple-threads)
     * [Make evidence BAMs](https://github.com/luntergroup/octopus/wiki/How-to:-Make-evidence-BAMs)
     * [Increase phase length](https://github.com/luntergroup/octopus/wiki/How-to:-Increase-phase-length)
+    * [Adjust memory consumption](https://github.com/luntergroup/octopus/wiki/How-to:-Adjust-memory-consumption)
   * [Case studies](https://github.com/luntergroup/octopus/wiki/Case-studies)
     * [Human germline WGS](https://github.com/luntergroup/octopus/wiki/Case-study:-Human-germline-WGS)
     * [Bacteria WGS](https://github.com/luntergroup/octopus/wiki/Case-study:-Bacteria-WGS)
