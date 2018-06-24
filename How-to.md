@@ -2,3 +2,4 @@
 2. [Use multiple threads](https://github.com/luntergroup/octopus/wiki/How-to:-Use-multiple-threads)
 3. [Make evidence BAMs](https://github.com/luntergroup/octopus/wiki/How-to:-Make-evidence-BAMs)
 4. [Increase phase length](https://github.com/luntergroup/octopus/wiki/How-to:-Increase-phase-length)
+5. [Adjust memory consumption](https://github.com/luntergroup/octopus/wiki/How-to:-Adjust-memory-consumption)
