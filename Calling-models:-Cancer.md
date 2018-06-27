@@ -33,7 +33,7 @@ Be aware that without a normal sample, somatic mutation classification power is 
 
 #### VCF output
 
-Since both germline and somatic variants are called, somatic mutations are tagged with the `SOMATIC` INFO field. The FORMAT `GT` field always puts somatic alleles after germline alleles. For example, two segregating somatic haplotypes in a diploid sample would be represented like:
+By default both germline and somatic variants are called, somatic mutations are tagged with the `SOMATIC` INFO field. The FORMAT `GT` field always puts somatic alleles after germline alleles. For example, two segregating somatic haplotypes in a diploid sample would be represented like:
 
 ```
 #CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	NA12878
@@ -43,3 +43,7 @@ Since both germline and somatic variants are called, somatic mutations are tagge
 ```
 
 The last two columns in the `GT` fields are the somatic haplotypes; the somatic mutations `A>C` and `A>AC` are phased on different haplotypes, and the somatic mutation `A>AC` is phased with the germline variant `G>T`.
+
+#### SOMATICs only
+
+To report only `SOMATIC` calls just add the `--somatics-only` command. This will only work if calls are beings filtered already (i.e. it will have no effect if `-f off`). It is generally not recommended to use this option until you are 100% satisfied with your calls, as call filtering will not work correctly if germline variants have been filtered from the VCF; you will not be able to re-filter your SOMATIC-only VCF.
