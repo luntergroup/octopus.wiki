@@ -1,4 +1,4 @@
-Octopus provides a powerful way to classify variant calls with random forests. Pre-trained random forests are hosted on [Google Cloud](https://console.cloud.google.com/storage/browser/luntergroup/octopus/forests/?project=parabolic-eon-208710). Currently there are forests for germline and somatic variants. You can easily obtain the forests using the Python install script:
+Octopus provides a powerful way to classify variant calls with random forests using the [ranger](https://github.com/imbs-hl/ranger) random forest library. Pre-trained random forests are hosted on [Google Cloud](https://console.cloud.google.com/storage/browser/luntergroup/octopus/forests/?project=parabolic-eon-208710). Currently there are forests for germline and somatic variants. You can easily obtain the forests using the Python install script:
 
 ```shell
 $ ./scripts/install.py --download
