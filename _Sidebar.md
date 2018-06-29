@@ -21,3 +21,4 @@
     * [Bacteria WGS](https://github.com/luntergroup/octopus/wiki/Case-study:-Bacteria-WGS)
   * [VCF format](https://github.com/luntergroup/octopus/wiki/VCF-format)
   * [Variant filtering](https://github.com/luntergroup/octopus/wiki/Variant-filtering)
+    * [Random Forest](https://github.com/luntergroup/octopus/wiki/Variant-filtering:-Random-Forest)
