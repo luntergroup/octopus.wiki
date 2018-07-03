@@ -22,3 +22,4 @@
   * [VCF format](https://github.com/luntergroup/octopus/wiki/VCF-format)
   * [Variant filtering](https://github.com/luntergroup/octopus/wiki/Variant-filtering)
     * [Random Forest](https://github.com/luntergroup/octopus/wiki/Variant-filtering:-Random-Forest)
+  * [Tips & tricks](https://github.com/luntergroup/octopus/wiki/Tips-&-tricks)
