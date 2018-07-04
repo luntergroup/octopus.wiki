@@ -12,6 +12,7 @@ Octopus filters variants and genotypes by calculating various statistics (called
 | AF      | Minor `ALT` allele frequency      |   Yes |
 | BQ      | Minimum median base quality of reads supporting each allele | Yes |
 | CRF      | Fraction of soft clipped reads covering the site | No |
+| DC      | Number of reads supporting a called *de novo* haplotype in the offsprings parents | Yes |
 | DENOVO      | Is the call a `DENOVO` mutation? | No |
 | DP      | Read depth at the site | Yes |
 | FRF      | Fraction of reads filtered for calling at the site | Yes |
