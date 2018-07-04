@@ -39,9 +39,9 @@ $ samtools index ~/bam/SRR030257.barrick.NC_012967.1.bam
 
 This should complete in a few minutes.
 
-### Call variants
+### Call variants assuming one clone
 
-We do not recommend any other input pre-processing, so we can get straight to calling variants:
+First we will call variants assuming the number of clones in the sample is known to be one. In this case we can just use the `individual` calling model. Note that we do not recommend any other input pre-processing, so we can get straight to calling variants:
 
 ```shell
 $ octopus -R ~/reference/NC_012967.fasta \
@@ -68,3 +68,29 @@ NC_012967.1	2054942	.	T	G	61.58	PASS	AC=1;AN=1;BQ=29;DP=4;MP=67.25;MQ=34;MQ0=0;N
 Although the reads are of high quality, and the high `MP` value indicates the haploid model assumption fits the data, the mapping quality of these reads is a little low. Octopus' default filter only fails calls with `MQ<10`, so these calls are some way off triggering that filter. These variants may warrant further investigation, so it is a good that octopus has assigned them a relatively low `QUAL` score.
 
 Of the three failing variants, the one filtered `MP` is most interesting, and appears to have been called due to inclusion of new sequence. This variant highlights one of the limitations of octopus, in that it cannot identify generic 'break points'.
+
+### Calling variants assuming an unknown number of clones
+
+Now we assume the number of clones is unknown, so the `individual` calling model may no longer be a good option. We can use `polyclone` model to have octopus infer the number of haplotypes in the data. We will also use random forest filtering:
+
+```shell
+$ octopus -R ~/reference/NC_012967.fasta \
+     -I ~/bam/SRR030257.barrick.NC_012967.1.bam \
+     -o ~/vcf/SRR030257.barrick.NC_012967.1.octopus.rf.vcf \
+     -C polyclone \
+     --forest germline.forest \
+     --bamout ~/eval/SRR030257.barrick.NC_012967.1.octopus
+```
+
+Note that we took of the extension `.bam` from the `--bamout` command, this is so octopus will produce a split evidence BAM (one for each called haplotype).
+
+### Evaluate variant calls
+
+Looking at the `PASS`ing calls, we see there are two new diploid heterozygous variants:
+
+```shell
+NC_012967.1	1821522	.	C	A	147.17	PASS	AC=1;AN=2;DP=47;MQ=58;MQ0=0;NS=1;RFQUAL=4.38107	GT:GQ:DP:MQ:PS:PQ:FT	1|0:147:47:58:1821522:99:PASS
+NC_012967.1	2775886	.	G	GTA	284.48	PASS	AC=1;AN=2;DP=62;MQ=56;MQ0=0;NS=1;RFQUAL=5.98915	GT:GQ:DP:MQ:PS:PQ:FT	0|1:284:62:56:2775886:99:PASS
+```
+
+The SNV seems to have been called due to some complex rearrangement which was not detected. Clearly the SNV is incorrect, but it is still useful as it serves as a marker of an event that would otherwise have gone undetected. The insertion seems like a true heterozygous variant, which can be easily seen by looking at the resulting evidence BAMs.
