@@ -5,7 +5,7 @@ Octopus can generate evidence BAMs which can be helpful to understand why a call
 Two conditions must be satisfied in order to make evidence BAMs:
 
   * All input BAMs must be single sample.
-  * The output (`--output`) must be specified (i.e. no stdout output).
+  * An output file (`--output`) must be specified (i.e. no stdout output).
 
 Evidence BAMs are requested using the `--bamout` option. The argument to `--bamout` changes slightly depending on whether you're calling one or more samples. If you're only calling a single sample then the argument to `--bamout` is a *path* to output to, e.g:
 
