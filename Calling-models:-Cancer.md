@@ -13,7 +13,7 @@ $ octopus -R hs37d5.fa -I normal.bam tumour.bam --normal-sample NORMAL
 It is also possible to genotype multiple tumours from the same individual jointly:
 
 ```shell
-$ octopus -R hs37d5.fa -I normal.bam tumourA.bam tumourB.bam --normal-sample NORMAL
+$ octopus -R hs37d5.fa -I normal.bam tumourA.bam tumourB.bam -N NORMAL
 ```
 
 #### Usage: tumour only
@@ -25,11 +25,6 @@ $ octopus -R hs37d5.fa -I tumourA.bam tumourB.bam -C cancer
 ```
 
 Be aware that without a normal sample, somatic mutation classification power is significantly reduced.
-
-#### Performance considerations
-
-* The number of genotypes considered by the model `--max-genotype` has a significant impact on overall runtime.
-* The parameter `--max-somatic-haplotypes` controls the maximum number of unique segregating somatic haplotypes to be modelled. There must be at-least one somatic haplotype, but adding more can resolve somatic mutations falling on different germline haplotypes or multiple distinct haplotypes due to sub clonal evolution. 
 
 #### VCF output
 
@@ -43,6 +38,27 @@ By default both germline and somatic variants are called, somatic mutations are 
 ```
 
 The last two columns in the `GT` fields are the somatic haplotypes; the somatic mutations `A>C` and `A>AC` are phased on different haplotypes, and the somatic mutation `A>AC` is phased with the germline variant `G>T`.
+
+#### `QUAL` vs `PP`
+
+For both paired and tumour-only calling, octopus reports two quality scores for each call (both germline and somatic):
+
+  * `QUAL` is the posterior probability the variant is *segregating* in the sample regardless of somatic classification.
+  * `PP` (an `INFO` field) is the posterior probability the variant is segregating **and** classified correctly.
+
+The difference between `QUAL` and `PP` indicates the uncertainty in the calls classification; a call may have high `QUAL` but low `PP` if the classification is uncertain (common in tumour-only calling or if the normal coverage is low). `PP` should always be less than `QUAL` in theory.
+
+#### `MAP_VAF` and `VAF_CR`
+
+Octopus infers a probability distribution over haplotype frequencies, including any somatic haplotypes. For each `SOMATIC` variant, two statistics are reported that indicate the somatic variant allele frequency (VAF):
+
+  * `MAP_VAF` (`FORMAT`) is the [Maximum a Posteriori](https://en.wikipedia.org/wiki/Maximum_a_posteriori_estimation) VAF point estimate.
+  * `VAF_CR` (`FORMAT`) is a [credible interval](https://en.wikipedia.org/wiki/Credible_interval) of the VAF. The mass of the credible interval is specified by `--credible-mass`. The credible interval gives you an indication of how certain the MAP_VAF estimate is; A very narrow interval means the MAP estimate is very certain, a wide interval means it is uncertain.
+
+#### Performance considerations
+
+* The number of genotypes considered by the model `--max-genotype` has a significant impact on overall runtime.
+* The parameter `--max-somatic-haplotypes` controls the maximum number of unique segregating somatic haplotypes to be modelled. There must be at-least one somatic haplotype, but adding more can resolve somatic mutations falling on different germline haplotypes or multiple distinct haplotypes due to sub clonal evolution. 
 
 #### SOMATICs only
 
