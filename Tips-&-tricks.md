@@ -1,3 +1,4 @@
 ## Command line tips
 
 * Some commands have explicit long and short options (e.g. `--reference` and `-R`), but all long options can also be shorted to a prefix of the full name so long as the prefix remains unique. For example, the `--pedigree` option can be shorted to just `--ped` since "ped" is not a prefix of any other option.
+* The `--regions` (`-T`) option can be given a range of regions in the format `<lhs>` `to` `<rhs>`. This will include all positions, as defined in the reference index, between `lhs` and `rhs`. For example `chr1 to chr3` is expanded to `chr1` `chr2` `chr3`. You can also specify positional start or end points, e.g. `1:10,000,000 to X`. Only one region range can be specified. If it so happens that `to` is the name of one of your reference contigs then you cannot use the region range feature.
