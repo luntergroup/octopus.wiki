@@ -55,7 +55,7 @@ We do not recommend pre-processing the raw BWA alignments (e.g. duplicate markin
 $ octopus -R ~/reference/hs37d5.fa \
      -I ~/bam/NA12878.platinum.b37.bam \
      -o ~/vcf/NA12878.platinum.b37.octopus.vcf.gz \
-     -T 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 X \
+     -T 1 to X \
      --threads 15 --legacy
 ```
 
