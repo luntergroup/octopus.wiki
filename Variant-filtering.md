@@ -18,6 +18,7 @@ Octopus filters variants and genotypes by calculating various statistics (called
 | FRF      | Fraction of reads filtered for calling at the site | Yes |
 | GC      | G + C fraction of reference around the site | No |
 | GQ      | Called genotype quality `GQ` | Yes |
+| GQD      | GQ divided by DP | Yes |
 | MC      | Number of reads with mismatch at site in reads supporting variant haplotype  | Yes |
 | MF      | Fraction of reads with mismatch at site in reads supporting variant haplotype  | Yes |
 | MP      | Model Posterior calculated by octopus's calling model | No |
