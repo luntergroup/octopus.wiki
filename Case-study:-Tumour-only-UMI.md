@@ -43,7 +43,7 @@ $ octopus \
     --config configs/UMI.config \
     -R reference/hs37d5.fa \
     -I bam/N0261-sort-cumi.bam \
-    -o vcf/octopus.M0253-sort-cumi.vcf.gz \
+    -o vcf/octopus.N0261-sort-cumi.vcf.gz \
     --split-bamout eval/evidence/octopus.N0261-sort-cumi \
     --threads 5 \
     --target-working-memory 30g
