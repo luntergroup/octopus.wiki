@@ -1,4 +1,4 @@
-Octopus provides a powerful way to classify variant calls with random forests using the [ranger](https://github.com/imbs-hl/ranger) random forest library. Pre-trained random forests are hosted on [Google Cloud](https://console.cloud.google.com/storage/browser/luntergroup/octopus/forests/?project=parabolic-eon-208710). Currently there are forests for germline and somatic variants. You can easily obtain the forests using the Python install script:
+Octopus provides a powerful way to classify variant calls with random forests using the [Ranger](https://github.com/imbs-hl/ranger) random forest library. Pre-trained random forests are hosted on [Google Cloud](https://console.cloud.google.com/storage/browser/luntergroup/octopus/forests/?project=parabolic-eon-208710). Currently there are forests for germline and somatic variants. You can easily obtain the forests using the Python install script:
 
 ```shell
 $ ./scripts/install.py --download
@@ -56,9 +56,9 @@ Training new random forests currently requires a little bit of work; there are f
 1. Call variants with [measure](https://github.com/luntergroup/octopus/wiki/Variant-filtering) annotations.
 3. Classify calls into true and false positives.
 2. Produce training data from the classified calls.
-3. Run ranger on the training data.
+3. Run Ranger on the training data.
 
-You will also need to have the C++ [ranger]((https://github.com/imbs-hl/ranger) binary installed on your machine.
+You will also need to have the C++ Ranger](https://github.com/imbs-hl/ranger) binary installed on your machine.
 
 Octopus expects all random forests to have been trained on a particular list of measures:
 
@@ -66,7 +66,7 @@ Octopus expects all random forests to have been trained on a particular list of 
 AC AD AF ARF BQ CC CRF DP FRF GC GQ GQD NC MC MF MP MRC MQ MQ0 MQD PP PPD QD QUAL REFCALL RPB SB SD SF SHC SMQ SOMATIC STR_LENGTH STR_PERIOD
 ```
 
-This is because ranger does not store input variable names in the trained forest file, so we would either need to create a separate meta information file with this information for each forest, or request the user input the training variables. Although the current solution of "using everything" is not ideal, since some variables will always be missing or not be informative (e.g. `NC` for germline calling), we feel this is the best solution for now.
+This is because Ranger does not store input variable names in the trained forest file, so we would either need to create a separate meta information file with this information for each forest, or request the user input the training variables. Although the current solution of "using everything" is not ideal, since some variables will always be missing or not be informative (e.g. `NC` for germline calling), we feel this is the best solution for now.
 
 #### Call variants with annotations
 
@@ -184,11 +184,11 @@ It is important to be aware that we loose information in this process, and sites
 
 ### Make Ranger compatible training data
 
-Next, we extract the measure annotations from the classified calls into a format ranger accepts (CSV, TSV, or space-separated). Each row in the data file is a training example (i.e. one sample call). File data file must include a single header line containing variable (measure) names, and a final column with the truth status of each row. The name of the truth column is an input to ranger, I normally use "TP".
+Next, we extract the measure annotations from the classified calls into a format Ranger accepts (CSV, TSV, or space-separated). Each row in the data file is a training example (i.e. one sample call). File data file must include a single header line containing variable (measure) names, and a final column with the truth status of each row. The name of the truth column is an input to Ranger, I normally use "TP".
 
 It is important to be aware that some measures can be reported as 'missing' by Octopus, and will have a value of `"."`. Ranger does not accept missing data, and all input must be numeric, so we need to set these missing values to a reasonable default. We use ``-1`` for missing values, as most measures should be positive anyway. You should do the same since Octopus will internally use `-1` for missing data for prediction.
 
-The following Python code demonstrates how to convert a classified annotated Octopus VCF file with a single sample to ranger training data format.
+The following Python code demonstrates how to convert a classified annotated Octopus VCF file with a single sample to Ranger training data format.
 
 ```python
 import csv
@@ -245,7 +245,7 @@ The trained forest that is given to Octopus is written to `germline.wgs.forest`.
 
 ### Example Python scripts
 
-There are two bundled Python scripts in the main source tree that can be used for training ranger random forests:
+There are two bundled Python scripts in the main source tree that can be used for training Ranger random forests:
 
 * [train_random_forest.py](https://github.com/luntergroup/octopus/blob/develop/scripts/train_random_forest.py) is an all-in-one BAM -> forest script for diploid germline training. It assumes all calls are compared with the same truth set. You can use it like:
 
