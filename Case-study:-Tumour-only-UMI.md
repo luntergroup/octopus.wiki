@@ -46,7 +46,7 @@ $ octopus \
     -o vcf/octopus.N0261-sort-cumi.vcf.gz \
     --split-bamout eval/evidence/octopus.N0261-sort-cumi \
     --threads 5 \
-    --target-working-memory 30g
+    --target-working-memory 40g
 ```
 
 We have also requested [split evidence BAMs](https://github.com/luntergroup/octopus/wiki/How-to:-Make-evidence-BAMs), which would help us to validate calls if we didn't know the truth, and to help understand any false positive calls in our case. Other things that we could consider include: 
