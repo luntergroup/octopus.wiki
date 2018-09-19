@@ -204,8 +204,8 @@ def get_field(field, rec):
         return rec.samples[0]['GQ']
     else:
         res = rec.info[field]
-        if type(val) == tuple:
-            res = val[0]
+        if type(res) == tuple:
+            res = res[0]
         return res
 
 def is_missing(x):
