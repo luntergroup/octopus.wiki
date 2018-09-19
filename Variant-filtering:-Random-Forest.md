@@ -58,7 +58,7 @@ Training new random forests currently requires a little bit of work; there are f
 2. Produce training data from the classified calls.
 3. Run Ranger on the training data.
 
-You will also need to have the C++ Ranger](https://github.com/imbs-hl/ranger) binary installed on your machine.
+You will also need to have the C++ [Ranger](https://github.com/imbs-hl/ranger) binary installed on your machine.
 
 Octopus expects all random forests to have been trained on a particular list of measures:
 
