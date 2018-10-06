@@ -17,7 +17,7 @@ $ octopus -R hs37d5.fa -I NA12878.bam \
     --forest resources/forests/germline.forest
 ```
 
-Calls will be annotated with `INFO` field `RFQUAL`, which is also used to filter calls with the `RF` filter.
+Calls will be annotated with `FORMAT` field `RFQUAL`, which is also used to filter calls with the `RF` filter.
 
 #### Somatic variant random forest filtering
 
@@ -63,23 +63,23 @@ You will also need to have the C++ [Ranger](https://github.com/imbs-hl/ranger) b
 Octopus expects all random forests to have been trained on a particular list of measures:
 
 ```
-AC AD AF ARF BQ CC CRF DP FRF GC GQ GQD NC MC MF MP MRC MQ MQ0 MQD PP PPD QD QUAL REFCALL RPB SB SD SF SHC SMQ SOMATIC STR_LENGTH STR_PERIOD
+AC AD AF ARF BQ CC CRF DP FRF GC GQ GQD NC MC MF MP MRC MQ MQ0 MQD PP PPD QD QUAL REFCALL REB RSB RTB SB SD SF SHC SMQ SOMATIC STR_LENGTH STR_PERIOD
 ```
 
 This is because Ranger does not store input variable names in the trained forest file, so we would either need to create a separate meta information file with this information for each forest, or request the user input the training variables. Although the current solution of "using everything" is not ideal, since some variables will always be missing or not be informative (e.g. `NC` for germline calling), we feel this is the best solution for now.
 
 #### Call variants with annotations
 
-To make an annotated VCF file, we use the `--csr-train` option:
+To make an annotated VCF file, we use the `--training-annotations` option:
 
 ```shell
 $ octopus -R hs37d5.fa -I NA12878.bam \
-    --csr-train $RF_MEASURES \
+    --training forest \
     -o octopus.NA12878.annotated.vcf.gz \
     --legacy
 ```
 
-Where `$RF_MEASURES` is an environment variable with the full list of measures given above. This will add `INFO` fields for each measure (other than `QUAL` and `GQ` - these are standard VCF fields). Any existing `INFO` fields are cleared. We have request a `--legacy` VCF as this will be used to classify calls later.
+Note that we used `forest` as the argument to `--training-annotations` which automatically selects all the random forest annotations. This will add `INFO` fields for each measure (other than `QUAL` and `GQ` - these are standard VCF fields). Any existing `INFO` fields are cleared. We have request a `--legacy` VCF as this will be used to classify calls later.
 
 We can also annotate an existing Octopus VCF file with the `--filter-vcf` option:
 
@@ -195,7 +195,7 @@ import csv
 import numpy as np
 from pysam import VariantFile
 
-default_measures = ['AC', 'AD', 'AF', 'ARF', 'BQ', 'CC', 'CRF', 'DP', 'FRF', 'GC', 'GQ', 'GQD', 'NC', 'MC', 'MF', 'MP', 'MRC', 'MQ', 'MQ0', 'MQD', 'PP', 'PPD', 'QD', 'QUAL', 'REFCALL', 'RPB', 'SB', 'SD', 'SF', 'SHC', 'SMQ', 'SOMATIC', 'STR_LENGTH', 'STR_PERIOD']
+default_measures = ['AC', 'AD', 'AF', 'ARF', 'BQ', 'CC', 'CRF', 'DP', 'FRF', 'GC', 'GQ', 'GQD', 'NC', 'MC', 'MF', 'MP', 'MRC', 'MQ', 'MQ0', 'MQD', 'PP', 'PPD', 'QD', 'QUAL', 'REFCALL', 'REB', 'RSB', 'RTB', 'SB', 'SD', 'SF', 'SHC', 'SMQ', 'SOMATIC', 'STR_LENGTH', 'STR_PERIOD']
 
 def get_field(field, rec):
     if field == 'QUAL':
@@ -262,8 +262,7 @@ There are two bundled Python scripts in the main source tree that can be used fo
     --ranger ranger \
     --prefix germline.wgs \
     -o forests \
-    --threads 10 \
-    --measures $RF_MEASURES
+    --threads 10 
 ```
 
 * [train_somatic_random_forest.py](https://github.com/luntergroup/octopus/blob/develop/scripts/train_somatic_random_forest.py) expects a set of annotated calls from paired tumour or tumour-only samples. All of the measured used for training must be present in the calls. It can be used like:
@@ -279,8 +278,7 @@ There are two bundled Python scripts in the main source tree that can be used fo
     --ranger ranger \
     --prefix somatic.paired \
     -o forests \
-    --threads 10 \
-    --measures $RF_MEASURES
+    --threads 10
 ```
 
 
