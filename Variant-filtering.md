@@ -10,6 +10,8 @@ Octopus filters variants and genotypes by calculating various statistics (called
 | AD      | Minor empirical alt allele depth | Yes |
 | AF      | Minor empirical `ALT` allele frequency      |   Yes |
 | ARF | Fraction of reads that cannot be assigned to a unique called haplotype      |    Yes |
+| BMC      | Number of base mismatches at variant sites in reads supporting variant haplotype  | Yes |
+| BMF      | Fraction of base mismatches at variant sites in reads supporting variant haplotype  | Yes |
 | BQ      | Minimum median base quality of reads supporting each allele | Yes |
 | CC      | Classification confidence: `PP` / `QUAL` | No |
 | CRF      | Fraction of soft clipped reads covering the site | No |
@@ -33,7 +35,9 @@ Octopus filters variants and genotypes by calculating various statistics (called
 | PPD      | Posterior probability by depth: `PP` / sum(`DP` for each sample) | No |
 | QD      | Quality by depth: `QUAL` / sum(`DP` for each sample) | No |
 | REFCALL      | Is the call homozygous reference? | Yes |
-| RPB      | Bias of variant w.r.t read position (head or tail) | Yes |
+| REB      | Bias of variant w.r.t read end (head or tail) | Yes |
+| RSB      | Bias of variant w.r.t read side (head or tail half) | Yes |
+| RTB      | Bias of variant w.r.t read tail | Yes |
 | SB      | Strand bias of `ALT` alleles | Yes |
 | SD      | Strand bias of reads overlapping the site; probability mass in tails of Beta distribution | Yes |
 | SF      | Maximum fraction of reads supporting ALT alleles that are supplementary | Yes |
