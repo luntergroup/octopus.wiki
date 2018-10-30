@@ -45,8 +45,7 @@ $ octopus \
     -I bam/N0261-sort-cumi.bam \
     -o vcf/octopus.N0261-sort-cumi.vcf.gz \
     --split-bamout eval/evidence/octopus.N0261-sort-cumi \
-    --threads 5 \
-    --target-working-memory 40g
+    --threads 10
 ```
 
 We have also requested [split evidence BAMs](https://github.com/luntergroup/octopus/wiki/How-to:-Make-evidence-BAMs), which would help us to validate calls if we didn't know the truth, and to help understand any false positive calls in our case. Other things that we could consider include: 
@@ -145,6 +144,6 @@ Which reports the following results:
 ```shell
 Threshold  True-pos-baseline  True-pos-call  False-pos  False-neg  Precision  Sensitivity  F-measure
 ----------------------------------------------------------------------------------------------------
-  414.000                170            170         53        104     0.7623       0.6204     0.6841
-     None                176            176         72         98     0.7097       0.6423     0.6743
+  429.000                169            169         43        105     0.7972       0.6168     0.6955
+     None                174            174         57        100     0.7532       0.6350     0.6891
 ``` 
