@@ -21,20 +21,19 @@ $ octopus -R hs37d5.fa -I NA12878.bam -o octopus.vcf --bamout minibams
 
 Evidence BAMs with the same names as the input BAMs will be written to this directory, so this cannot be a directory where any of the input BAMs are.
 
-Octopus can also make 'split' evidence BAMs where there is BAM file with reads supporting each called haplotype (plus one extra for reads that are ambiguous). Here's an example:
+Octopus adds several useful annotations to realigned reads:
 
-[[images/split_evidence_bams.png]]
+* **MD** Reference free alignments. As defined in the [SAM specficiation](https://samtools.github.io/hts-specs/SAMtags.pdf).
+* **md** Like MD but alignment is relative to the inferred haplotype rather than the reference (i.e. mismatches are inferred sequencing errors).
+* **hi** The ID of the inferred haplotype (integer starting from 0).
+* **hc** The CIGAR alignment to the inferred haplotype.
 
-Split evidence bams are requested with the `--split-bamout` option. For a single sample, the argument to `--split-bamout` is a file prefix, e.g:
+The "hi" annotation is computed by calculating the maximum likelihood alignment of the read to each of the called haplotypes. Reads with the same "hi" value are therefore inferred to originate from the same haplotypes provided they are all contained within the same phase set (defined in the output VCF). Reads that cannot be unambiguously assigned to a unique called haplotype are assigned a "hi" equal to the ploidy of the genotyped region.
 
-```shell
-$ octopus -R hs37d5.fa -I NA12878.bam -o octopus.vcf --bamout octopus
-```
+Coloring alignments by "hi" is a useful way to visualise realigned evidence BAMs:
 
-Evidences BAMs will be generated named `octopus1.bam`, ..., `octopusN.bam`, where `N` is number of haplotypes in the sample plus one. The additional BAM is for reads that cannot be assigned unambiguously to a haplotype (always the case for homozygous sites). Note that although each split BAM is in principle haploid, the variants present in each are only phased according to the phase sets called in the output VCF. For example, here's split BAMs for a region in HLA-C (generated using `-l aggressive`):
+[[images/tagged_evidence_bam.png]]
 
-[[images/hla_evidence_bams.png]]
+In this example we see reads realigned to a HLA-C region. Since all the variants in this region are contained in the same phase set (calls were produced using `--phasing-level aggressive`), we can easily see that all heterozygous variant alleles occur on the same haplotype, other than a single bi-allelic allele. The read coloured green was not assigned uniquely to either called haplotype, and is likely miss-mapped. 
 
-We can see the two split BAMs are haploid, however, octopus has only phased the variants up until the question mark so you cannot assume the variants to the left of the question mark are actually on the same haplotype as those on the right.
-
-For multiple samples then the argument to `--split-bamout` is a *directory* where the split evidence BAMs should be written to. The names of the input BAMs will be used for the prefixes of the evidence BAMs, with numeral tags as in the single sample case.
+By default, only reads supporting regions containing called variation are realigned. However, Octopus can also copy reads overlapping regions where no variation was called using the `--full-bamout` command. Only primary reads are used for BAM realignment.
