@@ -1,5 +1,13 @@
 This case study looks at whole-genome germline variant calling in a single individual (NA12878).
 
+### Prerequisites
+
+- [samtools](https://github.com/samtools/samtools)
+- [bcftools](https://github.com/samtools/bcftools)
+- [BWA](https://github.com/lh3/bwa)
+- [RTG Tools](https://github.com/RealTimeGenomics/rtg-tools)
+- [Octopus](https://github.com/luntergroup/octopus) (with [random forests](https://github.com/luntergroup/octopus/wiki/Variant-filtering:-Random-Forest) installed).
+
 ### Download data files
 
 First download raw reads from the Illumina platinum genomes project for individual NA12878:
@@ -52,12 +60,18 @@ This should take a few hours.
 We do not recommend pre-processing the raw BWA alignments (e.g. duplicate marking, or base quality score recalibration) as we do not find this provides consistent  improvements in accuracy, and tends to slow down calling as pre-processed reads files can be larger than the originals. As this is human data, the default arguments for octopus should work well. We restrict calling to the autosomes plus X as these are the only contigs present in the validation sets. We also request a 'legacy' VCF file to use for benchmarking (see section on octopus's default VCF format).
 
 ```shell
-$ octopus -R ~/reference/hs37d5.fa \
+$ octopus \
+     -R ~/reference/hs37d5.fa \
      -I ~/bam/NA12878.platinum.b37.bam \
+     -T 1 to MT \
+     --sequence-error-model PCR-FREE.HISEQ-2000 \
+     --forest forests/germline.v0.6.0-beta.forest \
      -o ~/vcf/NA12878.platinum.b37.octopus.vcf.gz \
-     -T 1 to X \
-     --threads 15 --legacy
+     --threads 20 \
+     --legacy
 ```
+
+This should complete in a few hours.
 
 ### Evaluate variant calls
 
@@ -70,12 +84,14 @@ $ ~/tools/rtgtools/rtg format -o ~/reference/hs37d5_sdf ~/reference/hs37d5.fa
 Then run vcfeval:
 
 ```shell
-$ rtg vcfeval -t ~/reference/hs37d5_sdf \
-             -b ~/vcf/giab/HG001_GRCh37_truth.vcf.gz \
-             --evaluation-regions ~/vcf/giab/HG001_GRCh37_hiconf.bed \
-             -c ~/vcf/NA12878.platinum.b37.octopus.legacy.vcf.gz \
-             -o ~/eval/NA12878.platinum.b37.octopus.eval \
-             --ref-overlap -f QUAL
+$ rtg vcfeval \
+     -t ~/reference/hs37d5_sdf \
+     -b ~/vcf/giab/HG001_GRCh37_truth.vcf.gz \
+     --evaluation-regions ~/vcf/giab/HG001_GRCh37_hiconf.bed \
+     -c ~/vcf/NA12878.platinum.b37.octopus.legacy.vcf.gz \
+     -o ~/eval/NA12878.platinum.b37.octopus.eval \
+     -f FORMAT.RFQUAL \
+     --ref-overlap
 ```
 
 We see the following results:
@@ -83,6 +99,6 @@ We see the following results:
 ```shell
 Threshold  True-pos-baseline  True-pos-call  False-pos  False-neg  Precision  Sensitivity  F-measure
 ----------------------------------------------------------------------------------------------------
-   19.470            3678469        3699288       7611      12392     0.9979       0.9966     0.9973
-     None            3679800        3700790       9280      11061     0.9975       0.9970     0.9973
+    4.770            3680280        3703892       2042      10581     0.9994       0.9971     0.9983
+     None            3681055        3704782       3297       9806     0.9991       0.9973     0.9982
 ```
