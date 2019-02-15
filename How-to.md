@@ -4,3 +4,4 @@
 4. [Increase phase length](https://github.com/luntergroup/octopus/wiki/How-to:-Increase-phase-length)
 5. [Adjust memory consumption](https://github.com/luntergroup/octopus/wiki/How-to:-Adjust-memory-consumption)
 6. [Use configs](https://github.com/luntergroup/octopus/wiki/How-to:-Use-configs)
+7. [Use error models](https://github.com/luntergroup/octopus/wiki/How-to:-Use-error-models)
