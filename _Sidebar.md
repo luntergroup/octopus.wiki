@@ -18,6 +18,7 @@
     * [Increase phase length](https://github.com/luntergroup/octopus/wiki/How-to:-Increase-phase-length)
     * [Adjust memory use](https://github.com/luntergroup/octopus/wiki/How-to:-Adjust-memory-consumption)
     * [Use configs](https://github.com/luntergroup/octopus/wiki/How-to:-Use-configs)
+    * [Use error models](https://github.com/luntergroup/octopus/wiki/How-to:-Use-error-models)
   * [Case studies](https://github.com/luntergroup/octopus/wiki/Case-studies)
     * [Human germline WGS](https://github.com/luntergroup/octopus/wiki/Case-study:-Human-germline-WGS)
     * [Bacteria WGS](https://github.com/luntergroup/octopus/wiki/Case-study:-Bacteria-WGS)
