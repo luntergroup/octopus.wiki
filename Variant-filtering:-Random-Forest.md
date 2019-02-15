@@ -273,7 +273,7 @@ There are two bundled Python scripts in the main source tree that can be used fo
 * [train_somatic_random_forest.py](https://github.com/luntergroup/octopus/blob/develop/scripts/train_somatic_random_forest.py) expects a set of annotated calls from paired tumour or tumour-only samples. All of the measured used for training must be present in the calls. It can be used like:
 
 ```shell
-./train_random_forest.py \
+./train_somatic_random_forest.py \
     -V octopus.tumour.annotated.legacy.vcf.gz \
     --truth tumour.truth.vcf.gz \
     -T tumour.truth.bed \
