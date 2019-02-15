@@ -70,23 +70,25 @@ This is because Ranger does not store input variable names in the trained forest
 
 #### Call variants with annotations
 
-To make an annotated VCF file, we use the `--training-annotations` option:
+To make an annotated VCF file, we use the `--annotations` option:
 
 ```shell
 $ octopus -R hs37d5.fa -I NA12878.bam \
-    --training forest \
+    -f off \
+    --annotations forest \
     -o octopus.NA12878.annotated.vcf.gz \
     --legacy
 ```
 
-Note that we used `forest` as the argument to `--training-annotations` which automatically selects all the random forest annotations. This will add `INFO` fields for each measure (other than `QUAL` and `GQ` - these are standard VCF fields). Any existing `INFO` fields are cleared. We have request a `--legacy` VCF as this will be used to classify calls later.
+Note that we used `forest` as the argument to `--annotations` which automatically selects all the random forest annotations. This will add `INFO` and `FORMAT` fields for each measure. We have request a `--legacy` VCF as this will be used to classify calls later.
 
 We can also annotate an existing Octopus VCF file with the `--filter-vcf` option:
 
 ```shell
 $ octopus octopus -R hs37d5.fa -I NA12878.bam \
+    -f off \
     --filter-vcf octopus.NA12878.vcf.gz \
-    --csr-train $RF_MEASURES \
+    --annotations $RF_MEASURES \
     -o octopus.NA12878.annotated.vcf.gz \
     --legacy
 ```
@@ -197,11 +199,14 @@ from pysam import VariantFile
 
 default_measures = ['AC', 'AD', 'AF', 'ARF', 'BQ', 'CC', 'CRF', 'DP', 'FRF', 'GC', 'GQ', 'GQD', 'NC', 'MC', 'MF', 'MP', 'MRC', 'MQ', 'MQ0', 'MQD', 'PP', 'PPD', 'QD', 'QUAL', 'REFCALL', 'REB', 'RSB', 'RTB', 'SB', 'SD', 'SF', 'SHC', 'SMQ', 'SOMATIC', 'STR_LENGTH', 'STR_PERIOD']
 
-def get_field(field, rec):
+def get_annotation(field, rec):
     if field == 'QUAL':
         return rec.qual
-    elif field == 'GQ':
-        return rec.samples[0]['GQ']
+    elif field in rec.format:
+        res = rec.samples[list(rec.samples)[0]][field]
+        if type(res) == tuple:
+            res = res[0]
+        return res
     else:
         res = rec.info[field]
         if type(res) == tuple:
@@ -219,7 +224,7 @@ def make_ranger_data(octopus_vcf_path, out_path, classifcation, measures=default
     with open(out_path, 'w') as ranger_data:
         datwriter = csv.writer(ranger_dat, delimiter=' ')
         for rec in vcf:
-            row = [field_to_string(get_field(measure, rec), missing_value) for measure in measures]
+            row = [field_to_string(get_annotation(measure, rec), missing_value) for measure in measures]
             row.append(str(int(classifcation)))
             datwriter.writerow(row)
 ```
