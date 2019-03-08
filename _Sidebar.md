@@ -3,7 +3,7 @@
   * [Home](https://github.com/luntergroup/octopus/wiki/Home)
   * [Getting Started](https://github.com/luntergroup/octopus/wiki/Getting-started)
     * [Requirements](https://github.com/luntergroup/octopus/wiki/Requirements)
-    * [Insallation](https://github.com/luntergroup/octopus/wiki/Installation)
+    * [Installation](https://github.com/luntergroup/octopus/wiki/Installation)
   * [Calling models](https://github.com/luntergroup/octopus/wiki/Calling-models)
     * [Individual](https://github.com/luntergroup/octopus/wiki/Calling-models:-Individual)
     * [Population](https://github.com/luntergroup/octopus/wiki/Calling-models:-Population)
