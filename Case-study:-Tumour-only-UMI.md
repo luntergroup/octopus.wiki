@@ -36,7 +36,7 @@ The default setting for Octopus are not ideal for detection of ultra-low frequen
 * The default read pre-processing will throw away duplicate reads (marked internally by Octopus) and mask overlapping parts of read templates. Duplicates and overlapping read templates are usually a sign of amplification or sequencing errors in whole-genome sequencing data, but we expect these cases to occur often in capture sequencing.
 * The default settings are intended for calling somatic variation with frequency greater than 1% since this is the limit of what is achievable using typical tumour sequencing depths (<100x).
 
-Octopus comes bundled with a pre-written [configuration file for UMI-type tumour sequencing data](https://github.com/luntergroup/octopus/blob/develop/configs/UMI.config) that is designed to address these issues. Explanations for the various parameter settings are given in the config file. We will use that config file to call variants in our sample:
+Octopus comes bundled with a pre-written [configuration file for UMI-type tumour sequencing data](https://github.com/luntergroup/octopus/blob/master/resources/configs/UMI.config) that is designed to address these issues. Explanations for the various parameter settings are given in the config file. We will use that config file to call variants in our sample:
 
 ```shell
 $ octopus \
