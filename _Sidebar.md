@@ -4,6 +4,7 @@
   * [Getting Started](https://github.com/luntergroup/octopus/wiki/Getting-started)
     * [Requirements](https://github.com/luntergroup/octopus/wiki/Requirements)
     * [Installation](https://github.com/luntergroup/octopus/wiki/Installation)
+  * [Command line](https://github.com/luntergroup/octopus/wiki/Command-line-reference)
   * [Calling models](https://github.com/luntergroup/octopus/wiki/Calling-models)
     * [Individual](https://github.com/luntergroup/octopus/wiki/Calling-models:-Individual)
     * [Population](https://github.com/luntergroup/octopus/wiki/Calling-models:-Population)
