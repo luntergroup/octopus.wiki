@@ -8,6 +8,7 @@ Octopus filters variants and genotypes by calculating various statistics (called
 | ------------- |:-------------:| -----:|
 | AC      | Number of called `ALT` allele | Yes |
 | AD      | Minor empirical alt allele depth | Yes |
+| ADP      | number of reads uniquely assigned to a called allele | Yes |
 | AF      | Minor empirical `ALT` allele frequency      |   Yes |
 | ARF | Fraction of reads that cannot be assigned to a unique called haplotype      |    Yes |
 | BMC      | Number of base mismatches at variant sites in reads supporting variant haplotype  | Yes |
@@ -46,6 +47,7 @@ Octopus filters variants and genotypes by calculating various statistics (called
 | SOMATIC      | Is the call a `SOMATIC` mutation? | Yes |
 | STR_LENGTH      | Length of STR overlapping the site | No |
 | STR_PERIOD      | Period of STR overlapping the site | No |
+| VL      | Maximum length of called allele for each sample | Yes |
 
 #### Methods
 
