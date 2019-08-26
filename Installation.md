@@ -1,15 +1,4 @@
-Octopus can be built and installed on most Unix based systems (Linux, OS X). Windows has not been tested, but should be compatible.
-
-### Conda package
-
-Octopus is available [pre-built for Linux](https://anaconda.org/bioconda/octopus) as part of [Bioconda](https://bioconda.github.io/). To [install in an isolated environment](https://bioconda.github.io/#using-bioconda):
-
-    wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
-    bash Miniconda3-latest-Linux-x86_64.sh -b -p venv
-    venv/bin/conda install -c conda-forge -c bioconda octopus
-    venv/bin/octopus -h
-
-A package will also be available for OSX once conda-forge and bioconda move to newer versions of gcc and boost.
+Octopus can be built and installed on most Unix based systems (Linux, OS X). Windows has not been tested.
 
 ### Quick installation with Python3
 
@@ -37,19 +26,25 @@ For example, if the requirement instructions above were used:
 $ ./scripts/install.py --cxx_compiler clang++-4.0
 ```
 
-On some systems, you may also need to specify a C compiler which is the same version as your C++ compiler, otherwise you'll get lots of link errors. This can be done with the `--c_compiler` option:
+On some systems, you may also need to specify a C compiler which is the same version as your C++ compiler, otherwise you'll get link errors. This can be done with the `--c_compiler` option:
 
 ```shell
 $ ./scripts/install.py -cxx g++-7 -c gcc-7 
 ```
 
-By default this installs to `/bin` relative to where you installed octopus. To install to a root directory (e.g. `/usr/local/bin`) use:
+By default this installs to `/bin` relative to where you installed octopus. To install to a different location (e.g. `/usr/local/bin`) use:
 
 ```shell
-$ ./scripts/install.py --root
+$ ./scripts/install.py --prefix /user/local/bin
 ```
 
 If anything goes wrong with the build process and you need to start again, be sure to add the command `--clean`.
+
+You can also request all dependencies to be installed locally:
+
+```shell
+$ ./scripts/install.py --install-dependencies
+```
 
 ### Installing with CMake
 
@@ -78,3 +73,14 @@ You can check installation was successful by executing the command:
 ```shell
 $ octopus -h
 ```
+
+### Conda package
+
+Octopus is available [pre-built for Linux](https://anaconda.org/bioconda/octopus) as part of [Bioconda](https://bioconda.github.io/). To [install in an isolated environment](https://bioconda.github.io/#using-bioconda):
+
+    wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
+    bash Miniconda3-latest-Linux-x86_64.sh -b -p venv
+    venv/bin/conda install -c conda-forge -c bioconda octopus
+    venv/bin/octopus -h
+
+A package will also be available for OSX once conda-forge and bioconda move to newer versions of gcc and boost.
