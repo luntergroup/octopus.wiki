@@ -28,4 +28,5 @@
   * [Variant filtering](https://github.com/luntergroup/octopus/wiki/Variant-filtering)
     * [Thresholds](https://github.com/luntergroup/octopus/wiki/Variant-filtering:-thresholds)
     * [Random Forest](https://github.com/luntergroup/octopus/wiki/Variant-filtering:-Random-Forest)
+  * [FAQs](https://github.com/luntergroup/octopus/wiki/Frequently-Asked-Questions)
   * [Tips & tricks](https://github.com/luntergroup/octopus/wiki/Tips-&-tricks)
