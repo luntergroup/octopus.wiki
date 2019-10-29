@@ -156,6 +156,7 @@
     * [Option `--filter-vcf`](#option---filter-vcf)
     * [Option `--forest-file`](#option---forest-file)
     * [Option `--somatic-forest-file`](#option---somatic-forest-file)
+    * [Option `--min-forest-quality`](#option---min-forest-forest)
 
 ## General options
 
@@ -1587,7 +1588,7 @@ $ octopus -R ref.fa -I reads.bam -N NORMAL \
 
 ### Option `--min-forest-quality`
 
-Option `--min-forest-quality` specifies the random forest minimum quality score (phred scale) required to PASS a variant call (`RFQUAL_ALL`), and each samples genotype calls (`RFQUAL`).
+Option `--min-forest-quality` specifies the random forest minimum quality score (phred scale) required to PASS a variant call (`RFGQ_ALL`), and each samples genotype calls (`RFGQ`).
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --min-forest-quality 7
