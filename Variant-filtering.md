@@ -8,21 +8,27 @@ Octopus filters variants and genotypes by calculating various statistics (called
 | ------------- |:-------------:| -----:|
 | AC      | Number of called `ALT` allele | Yes |
 | AD      | Minor empirical alt allele depth | Yes |
-| ADP      | number of reads uniquely assigned to a called allele | Yes |
-| AF      | Minor empirical `ALT` allele frequency      |   Yes |
+| ADP      | Number of reads that can be uniquely assigned to a called allele | Yes |
+| AF      | Minor empirical `ALT` allele frequency (`AD` / `ADP`)   |   Yes |
 | ARF | Fraction of reads that cannot be assigned to a unique called haplotype      |    Yes |
 | BMC      | Number of base mismatches at variant sites in reads supporting variant haplotype  | Yes |
 | BMF      | Fraction of base mismatches at variant sites in reads supporting variant haplotype  | Yes |
 | BQ      | Minimum median base quality of reads supporting each allele | Yes |
 | CC      | Classification confidence: `PP` / `QUAL` | No |
 | CRF      | Fraction of soft clipped reads covering the site | No |
+| DAD      | Number of realigned reads supporting ALT alleles identified as duplicates | Yes |
+| DAF      | Fraction of realigned reads supporting ALT alleles identified as duplicates | Yes |
 | DC      | Number of reads supporting a called *de novo* haplotype in the offsprings parents | Yes |
 | DENOVO      | Is the call a `DENOVO` mutation? | No |
 | DP      | Read depth at the site | Yes |
+| DPC      | Concordance of allele support from duplicate reads | Yes |
+| ER      | Mean error rate in reads overlapping the site | Yes |
+| ERS      | Error rate standard deviation in reads overlapping the site | Yes |
 | FRF      | Fraction of reads filtered for calling at the site | Yes |
 | GC      | G + C fraction of reference around the site | No |
 | GQ      | Called genotype quality `GQ` | Yes |
 | GQD      | Genotype quality by depth: `GQ` / sum(`DP` for each sample) | Yes |
+| ITV      | Is the variant a transversion? | No |
 | MC      | Number of reads with mismatch at site in reads supporting variant haplotype  | Yes |
 | MF      | Fraction of reads with mismatch at site in reads supporting variant haplotype  | Yes |
 | MP      | Model Posterior calculated by octopus's calling model | No |
@@ -45,8 +51,8 @@ Octopus filters variants and genotypes by calculating various statistics (called
 | SHC      | Number of called somatic haplotypes | Yes |
 | SMQ      | Median mapping quality of reads assigned to called somatic haplotypes | Yes |
 | SOMATIC      | Is the call a `SOMATIC` mutation? | Yes |
-| STR_LENGTH      | Length of STR overlapping the site | No |
-| STR_PERIOD      | Period of STR overlapping the site | No |
+| STRL      | Length of STR overlapping the site | No |
+| STRP      | Period of STR overlapping the site | No |
 | VL      | Maximum length of called allele for each sample | Yes |
 
 #### Methods
