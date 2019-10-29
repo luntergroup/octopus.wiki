@@ -8,6 +8,7 @@
     * [Option `--debug`](#option---debug)
     * [Option `--trace`](#option---trace)
     * [Option `--working-directory`](#option---working-directory)
+    * [Command `--resolve-symlinks`](#command---resolve-symlinks)
     * [Option `--threads`](#option---threads)
     * [Option `--max-reference-cache-footprint`](#option---max-reference-cache-footprint)
     * [Option `--target-read-buffer-footprint`](#option---target-read-buffer-footprint)
@@ -34,16 +35,20 @@
     * [Option `--pedigree`](#option---pedigree)
     * [Command `--fast `](#command---fast)
     * [Command `--very-fast`](#command---very-fast)
+    * [Option `--data-profile`](#option---data-profile)
+    * [Option `--bad-region-tolerance`](#option---bad-region-tolerance)
 * [Read pre-processing options](#read-pre-processing-options)
-    * [Option `--read-transforms`](#option---read-transforms)
+    * [Command `--disable-read-preprocessing`](#command---disable-read-preprocessing)
     * [Option `--mask-low-quality-tails`](#option---mask-low-quality-tails)
     * [Option `--mask-tails`](#option---mask-tails)
-    * [Option `--soft-clip-masking`](#option---soft-clip-masking)
+    * [Command `--mask-soft-clipped-bases`](#command---mask-soft-clipped-bases)
     * [Option `--soft-clip-mask-threshold`](#option---soft-clip-mask-threshold)
     * [Option `--mask-soft-clipped-boundary-bases`](#option---mask-soft-clipped-boundary-bases)
-    * [Option `--adapter-masking`](#option---adapter-masking)
-    * [Option `--overlap-masking`](#option---overlap-masking)
-    * [Option `--read-filtering`](#option---read-filtering)
+    * [Command `--mask-inverted-soft-clipping`](#option---mask-inverted-soft-clipping)
+    * [Command `--mask-3prime-shifted-soft-clipped-heads`](#command---mask-3prime-shifted-soft-clipped-heads)
+    * [Command `--disable-adapter-masking`](#command---disable-adapter-masking)
+    * [Command `--disable-overlap-masking`](#command---disable-overlap-masking)
+    * [Command `--split-long-reads`](#command---split-long-reads)
     * [Command `--consider-unmapped-reads`](#command---consider-unmapped-reads)
     * [Option `--min-mapping-quality`](#option---min-mapping-quality)
     * [Option `--good-base-quality`](#option---good-base-quality)
@@ -54,23 +59,30 @@
     * [Option `--max-read-length`](#option---max-read-length)
     * [Command `--allow-marked-duplicates`](#command---allow-marked-duplicates)
     * [Command `--allow-octopus-duplicates`](#command---allow-octopus-duplicates)
+    * [Option `--duplicate-read-detection-policy`](#option---duplicate-read-detection-policy)
     * [Command `--allow-secondary-alignments`](#command---allow-secondary-alignments)
     * [Command `--allow-supplementary-alignments`](#command---allow-supplementary-alignments)
+    * [Command `--no-reads-with-decoy-supplementary-alignments`](#command---no-reads-with-decoy-supplementary-alignments)
+    * [Command `--allow-reads-with-good-decoy-supplementary-alignments`](#command---allow-reads-with-good-decoy-supplementary-alignments)
+    * [Command `--no-reads-with-unplaced-or-unlocalized-supplementary-alignments`](#command---no-reads-with-unplaced-or-unlocalized-supplementary-alignments)
+    * [Command `--allow-reads-with-good-unplaced-or-unlocalized-supplementary-alignments`](#command---allow-reads-with-good-unplaced-or-unlocalized-supplementary-alignments)
     * [Command `--no-reads-with-unmapped-segments`](#command---no-reads-with-unmapped-segments)
     * [Command `--no-reads-with-distant-segments`](#command---no-reads-with-distant-segments)
     * [Command `--no-adapter-contaminated-reads`](#command---no-adapter-contaminated-reads)
     * [Command `--disable-downsampling`](#command---disable-downsampling)
     * [Option `--downsample-above`](#option---downsample-above)
     * [Option `--downsample-target`](#option---downsample-target)
+    * [Command `--use-same-read-profile-for-all-samples`](#command---use-same-read-profile-for-all-samples)
 * [Variant discovery options](#variant-discovery-options)
-	 * [Option `--variant-discovery-protocol`](#option---variant-discovery-protocol)
-    * [Option `--pileup-candidate-generator`](#option---raw-cigar-candidate-generator)
-    * [Option `--repeat-candidate-generator`](#option---repeat-candidate-generator)
-    * [Option `--assembly-candidate-generator`](#option---assembly-candidate-generator)
+    * [Option `--variant-discovery-mode`](#option---variant-discovery-mode)
+    * [Command `--disable-denovo-variant-discovery`](#command---disable-denovo-variant-discovery)
+    * [Command `--disable-pileup-candidate-generator`](#command---disable-pileup-candidate-generator)
+    * [Command `--disable-repeat-candidate-generator`](#command---disable-repeat-candidate-generator)
+    * [Command `--disable-assembly-candidate-generator`](#command---disable-assembly-candidate-generator)
     * [Option `--source-candidates`](#option---source-candidates)
     * [Option `--source-candidates-file`](#option---source-candidates-file)
     * [Option `--min-source-quality`](#option---min-source-quality)
-    * [Option `--use-filtered-source-candidates`](#option---use-filtered-source-candidates)
+    * [Command `--use-filtered-source-candidates`](#command---use-filtered-source-candidates)
     * [Option `--min-pileup-base-quality`](#option---min-base-quality)
     * [Option `--min-supporting-reads`](#option---min-supporting-reads)
     * [Option `--max-variant-size`](#option---max-variant-size)
@@ -93,9 +105,8 @@
     * [Option `--extension-level`](#option---extension-level)
     * [Option `--lagging-level`](#option---lagging-level)
     * [Option `--backtrack-level`](#option---backtrack-level)
-    * [Option `--haplotype-extension-threshold`](#option---haplotype-extension-threshold)
-    * [Option `--dedup-haplotypes-with-prior-model`](#option---dedup-haplotypes-with-prior-model)
-    * [Option `--protect-reference-haplotype`](#option---protect-reference-haplotype)
+    * [Option `--min-protected-haplotype-posterior`](#option---min-protected-haplotype-posterior)
+    * [Command `--dont-protect-reference-haplotype`](#command---dont-protect-reference-haplotype)
 * [Common variant calling options](#common-variant-calling-options)
     * [Option `--caller`](#option---caller)
     * [Option `--organism-ploidy`](#option---organism-ploidy)
@@ -103,7 +114,7 @@
     * [Option `--contig-ploidies-file`](#option---contig-ploidies-file)
     * [Option `--min-variant-posterior`](#option---min-variant-posterior)
     * [Option `--refcall`](#option---refcall)
-    * [Option `--refcall-block-merge-threshold`](#option---refcall-block-merge-threshold)
+    * [Option `--refcall-block-merge-quality`](#option---refcall-block-merge-quality)
     * [Option `--min-refcall-posterior`](#option---min-refcall-posterior)
     * [Option `--snp-heterozygosity`](#option---snp-heterozygosity)
     * [Option `--snp-heterozygosity-stdev`](#option---snp-heterozygosity-stdev)
@@ -113,10 +124,11 @@
     * [Command `--use-uniform-genotype-priors`](#command---use-uniform-genotype-priors)
     * [Command `--use-independent-genotype-priors`](#command---use-independent-genotype-priors)
     * [Option `--model-posterior`](#option---model-posterior)
-    * [Option `--inactive-flank-scoring`](#option---inactive-flank-scoring)
-    * [Option `--model-mapping-quality`](#option---model-mapping-quality)
+    * [Command `--disable-inactive-flank-scoring`](#command---disable-inactive-flank-scoring)
+    * [Command `--dont-model-mapping-quality`](#command---dont-model-mapping-quality)
     * [Option `--sequence-error-model`](#option---sequence-error-model)
     * [Option `--max-vb-seeds`](#option---max-vb-seeds)
+    * [Option `--max-indel-errors`](#option---max-indel-errors)
     * [Option `--read-linkage`](#option---read-linkage)
     * [Option `--min-phase-score`](#option---min-phase-score)
 * [Cancer calling model options](#cancer-variant-calling-options)
@@ -145,12 +157,12 @@
     * [Option `--max-phylogeny-size`](#option---max-phylogeny-size)
     * [Option `--dropout-concentration`](#option---dropout-concentration)
 * [Variant filtering options](#variant-filtering-options)
-    * [Option `--call-filtering`](#option---call-filtering)
+    * [Command `--disable-call-filtering`](#command---disable-call-filtering)
     * [Option `--filter-expression`](#option---filter-expression)
     * [Option `--somatic-filter-expression`](#option---somatic-filter-expression)
     * [Option `--denovo-filter-expression`](#option---denovo-filter-expression)
     * [Option `--refcall-filter-expression`](#option---refcall-filter-expression)
-    * [Command `--use-calling-reads-for-filtering`](#command---use-calling-reads-for-filtering)
+    * [Command `--use-preprocessed-reads-for-filtering`](#command---use-preprocessed-reads-for-filtering)
     * [Command `--keep-unfiltered-calls`](#command---keep-unfiltered-calls)
     * [Option `--annotations`](#option---annotations)
     * [Option `--filter-vcf`](#option---filter-vcf)
@@ -193,7 +205,7 @@ Command `--version` prints the version of the current binary, including the git 
 $ octopus --version
 octopus version 0.6.3-beta (develop e7205439)
 Target: x86_64 Darwin 18.7.0
-SIMD extension: SSE2
+SIMD extension: AVX2
 Compiler: AppleClang 10.0.1.10010046
 Boost: 1_70
 ```
@@ -249,6 +261,14 @@ The output will be in `~/vcf/octopus.vcf`.
 **Notes**
 
 * If no working directory is specified then the current directory is used.
+
+### Command `--resolve-symlinks`
+
+Command `--resolve-symlinks` forces all symbolic link input paths to be replaced with their resolved targets during program initialisation.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --resolve-symlinks
+```
 
 ### Option `--threads`
 
@@ -555,14 +575,37 @@ $ octopus -R ref.fa -I reads.bam --very-fast
 
 **Warning** This command may reduce calling accuracy
 
-## Read pre-processing options
+### Option `--data-profile`
 
-### Option `--read-transforms`
-
-Option `--read-transforms` can be used to disable all optional read transformations.
+Option `--data-profile` is used to generate a profile of the input read data, which may be used to make new [sequence error models](https://github.com/luntergroup/octopus/wiki/How-to:-Use-error-models).
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --read-transforms off
+$ octopus -R ref.fa -I reads.bam -o calls.bcf --data-profile reads.profile.csv
+
+```
+
+### Option `--bad-region-tolerance`
+
+Option `--bad-region-tolerance` specifies the user tolerance for regions that may be uncallable (e.g. due to mapping errors) and slow down calling. The possible arguements are:
+
+* `LOW` Low tolerance to bad regions.
+* `NORMAL` Default tolerance to bad regions.
+* `HIGH` High tolerance to bad regions.
+* `UNLIMITED` Turn off bad region detection.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --bad-region-tolerance UNLIMITED
+
+```
+
+## Read pre-processing options
+
+### Command `--disable-read-preprocessing`
+
+Command `--disable-read-preprocessing` can be used to disable all optional read preprocessing - all viable raw input alignments will be used.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --disable-read-preprocessing
 ```
 
 ### Option `--mask-low-quality-tails`
@@ -582,12 +625,12 @@ Option `--mask-tails` is used to unconditionally mask (assign base quality zero)
 $ octopus -R ref.fa -I reads.bam --mask-tails 3 // mask the last 3 bases of all reads
 ```
 
-### Option `--soft-clip-masking`
+### Command `--mask-soft-clipped-bases`
 
-Option `--soft-clip-masking` is used to mask (assign base quality zero) all read bases that are soft clipped in the input alignments.
+Command `--mask-soft-clipped-bases` is used to mask (assign base quality zero) all read bases that are soft clipped in the input alignments.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --soft-clip-masking yes
+$ octopus -R ref.fa -I reads.bam --mask-soft-clipped-bases
 ```
 
 ### Option `--soft-clip-mask-threshold`
@@ -606,36 +649,52 @@ Option `--mask-soft-clipped-boundary-bases` makes the option `--soft-clip-maskin
 $ octopus -R ref.fa -I reads.bam --soft-clip-masking yes --mask-soft-clipped-boundary-bases 5
 ```
 
-### Option `--adapter-masking`
+### Command `--mask-inverted-soft-clipping`
 
-Option `--adapter-masking` is used to mask (assign base quality zero) read bases that are considered to be adapter contamination.
+Command `--mask-inverted-soft-clipping` is used to mask (assign base quality zero) all read bases that are soft clipped **and** are inverted copies of nearby sequence.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --adapter-masking yes
+$ octopus -R ref.fa -I reads.bam --mask-inverted-soft-clipping
+```
+
+### Command `--mask-3prime-shifted-soft-clipped-heads`
+
+Command `--mask-3prime-shifted-soft-clipped-heads` is used to mask (assign base quality zero) all read bases that are soft clipped **and** are shifted copies of nearby 3' sequence.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --mask-3prime-shifted-soft-clipped-heads
+```
+
+### Command `--disable-adapter-masking`
+
+Command `--disable-adapter-masking` is used to mask (assign base quality zero) read bases that are considered to be adapter contamination.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --disable-adapter-masking
 ```
 
 **Notes**
 
 * The algorithm used to detect adapter contamination depends only on the input alignment mapping information; no library of adapter sequences are used.
 
-### Option `--overlap-masking`
+### Command `--disable-overlap-masking`
 
-Option `--overlap-masking` is used to mask (assign base quality zero) read bases of read templates that contain overlapping segments, in order to remove non-independent base observations. 
+Command `--disable-overlap-masking` is used to mask (assign base quality zero) read bases of read templates that contain overlapping segments, in order to remove non-independent base observations. 
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --overlap-masking yes
+$ octopus -R ref.fa -I reads.bam --disable-overlap-masking
 ```
 
 **Notes**
 
 * All but of of the overlapping read bases are masked, leaving one base untouched. If two segements are overlapping, then half of the 5' bases of each segment are masked.
 
-### Option `--read-filtering`
+### Command `--split-long-reads`
 
-Option `--read-filtering` can be used to enable or disable all read filters.
+Command `--split-long-reads` stipulates that reads longer than [`--max-read-length`](#option---max-read-length) should be split into smaller linked reads.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --read-filtering off
+$ octopus -R ref.fa -I reads.bam --max-read-length 200 --split-long-reads
 ```
 
 ### Command `--consider-unmapped-reads`
@@ -718,6 +777,17 @@ Command `--allow-octopus-duplicates` disables the filter that removes reads that
 $ octopus -R ref.fa -I reads.bam --allow-octopus-duplicates
 ```
 
+### Option `--duplicate-read-detection-policy`
+
+Option `--duplicate-read-detection-policy` specifies approach to use for detecting [duplicate reads](https://github.com/luntergroup/octopus/wiki/Frequently-Asked-Questions#should-i-deduplicate-my-input-bams). Possuble arguements are:
+
+* `RELAXED` Require 5' mapping co-ordinate matches **and** identical cigar strings.
+* `AGGRESSIVE` Require 5' mapping co-ordinate matches only.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --duplicate-read-detection-policy AGGRESSIVE
+```
+
 ### Command `--allow-secondary-alignments`
 
 Command `--allow-secondary-alignments` disables the filter that removes reads that are marked as secondary alignements in the input alignments. The default behaviour is to remove reads marked secondary.
@@ -731,7 +801,39 @@ $ octopus -R ref.fa -I reads.bam --allow-secondary-alignments
 Command `--allow-supplementary-alignments` disables the filter that removes reads that are marked as supplementary alignements in the input alignments. The default behaviour is to remove reads marked supplementary.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam 
+$ octopus -R ref.fa -I reads.bam --allow-supplementary-alignments
+```
+
+### Command `--no-reads-with-decoy-supplementary-alignments`
+
+Command `--no-reads-with-decoy-supplementary-alignments` actives the read filter that removes any reads with supplementary alignments (i.e. `SA` SAM tag) to decoy contigs.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --no-reads-with-decoy-supplementary-alignments
+```
+
+### Command `--allow-reads-with-good-decoy-supplementary-alignments`
+
+Command `--allow-reads-with-good-decoy-supplementary-alignments` disables the filter that removes reads with supplementary alignments (i.e. `SA` SAM tag) to decoy contigs with high mapping quality ([`--min-mapping-quality`](#option--min-mapping-quality)).
+
+```shell
+$ octopus -R ref.fa -I reads.bam --allow-reads-with-good-decoy-supplementary-alignments
+```
+
+### Command `--no-reads-with-unplaced-or-unlocalized-supplementary-alignments`
+
+Command `--no-reads-with-unplaced-or-unlocalized-supplementary-alignments` actives the read filter that removes any reads with supplementary alignments (i.e. `SA` SAM tag) to unplaced or  unlocalized contigs.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --no-reads-with-unplaced-or-unlocalized-supplementary-alignments
+```
+
+### Command `--allow-reads-with-good-unplaced-or-unlocalized-supplementary-alignments`
+
+Command `--allow-reads-with-good-unplaced-or-unlocalized-supplementary-alignments` disables the filter that removes reads with supplementary alignments (i.e. `SA` SAM tag) to unplaced or  unlocalized contigs with high mapping quality ([`--min-mapping-quality`](#option--min-mapping-quality)).
+
+```shell
+$ octopus -R ref.fa -I reads.bam --allow-reads-with-good-unplaced-or-unlocalized-supplementary-alignments
 ```
 
 ### Command `--no-reads-with-unmapped-segments`
@@ -782,38 +884,49 @@ Option `--downsample-target` specifies the target read depth for the downsampler
 $ octopus -R ref.fa -I reads.bam --downsample-target 100 # downsample to 100x
 ```
 
+### Command `--use-same-read-profile-for-all-samples`
+
+Command `--use-same-read-profile-for-all-samples` specifies that the same input read profile should be used for all samples, rather than generating one for each sample. This essentially means that the same read distribution is assumed for all samples. 
+
+```shell
+$ octopus -R ref.fa -I reads.bam --use-same-read-profile-for-all-samples
+```
+
 ## Variant discovery options
 
-### Option `--variant-discovery-protocol`
+### Option `--variant-discovery-mode`
 
-Option `--variant-discovery-protocol` 
+Option `--variant-discovery-mode` specifies the thresholds used for candidate variant dicovery, which affects the overall sensitivity of the generators. Possible values are:
+
+* `ILLUMINA` The default mode, for Illumina quality reads.
+* `PACBIO` For PacBio quality reads - requires more observations to propose a candidate, particuarly indel candidates.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam
+$ octopus -R ref.fa -I reads.bam --variant-discovery-mode PACBIO
 ```
 
-### Option `--pileup-candidate-generator`
+### Command `--disable-denovo-variant-discovery`
 
-Option `--pileup-candidate-generator` (short `-g`) enables (default) or disables the pileup candidate variant generator.
+Command `--disable-denovo-variant-discovery` disables the pileup candidate variant generator.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --pileup-candidate-generator off
+$ octopus -R ref.fa -I reads.bam --disable-denovo-variant-discovery
 ```
 
-### Option `--repeat-candidate-generator`
+### Command `--disable-repeat-candidate-generator`
 
-Option `--repeat-candidate-generator` enables (default) or disables the tandem repeat candidate variant generator.
+Command `--disable-repeat-candidate-generator` disables the tandem repeat candidate variant generator.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam
+$ octopus -R ref.fa -I reads.bam --disable-repeat-candidate-generator
 ```
 
-### Option `--assembly-candidate-generator`
+### Command `--disable-assembly-candidate-generator`
 
-Option `--assembly-candidate-generator` (short `-a`) enables (default) or disables the local *de novo* assembly candidate variant generator.
+Command `--disable-assembly-candidate-generator` disables the local *de novo* assembly candidate variant generator.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --assembly-candidate-generator off
+$ octopus -R ref.fa -I reads.bam --disable-assembly-candidate-generator
 ```
 
 ### Option `--source-candidates`
@@ -851,12 +964,12 @@ Option `--min-source-quality` specifies the minimum `QUAL` score for a user prov
 $ octopus -R ref.fa -I reads.bam -c calls.vcf.gz --min-source-quality 10
 ```
 
-### Option `--use-filtered-source-candidates`
+### Command `--use-filtered-source-candidates`
 
-Option `--use-filtered-source-candidates` specifies whether or not user provided source variants (see `--source-candidates` and `--source-candidates-file`) that are marked as filtered (acording to the `FILTER` column) should be added to the final candidate variant list. The default behaviour is to remove filtered variants.
+Command `--use-filtered-source-candidates` specifies allows variants in the user-provided candidate variants (see `--source-candidates` and `--source-candidates-file`) that are marked as filtered (acording to the `FILTER` column) should be added to the final candidate variant list. The default behaviour is to remove filtered variants.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam -c calls.vcf.gz --use-filtered-source-candidates yes
+$ octopus -R ref.fa -I reads.bam -c calls.vcf.gz --use-filtered-source-candidates
 ```
 
 ### Option `--min-pileup-base-quality`
@@ -1048,28 +1161,20 @@ Option `--backtrack-level` specifies the extent to which
 $ octopus -R ref.fa -I reads.bam --backtrack-level NORMAL
 ```
 
-### Option `--haplotype-extension-threshold`
+### Option `--min-protected-haplotype-posterior`
 
-Option `--haplotype-extension-threshold` (short `-e`) specifies the minimum posterior probability (phred scale) that a haplotype is present in the samples (according to the calling model) for the haplotype to avoid being removed from consideration; haplotypes with posterior probability less than this may be filtered. Increasing the value of this option results in a greater number of haplotypes being filtered, allowing the haplotype tree to grow to include more candididate alleles, and reducing computational complexity. However, larger values also increase the chance that a true haplotype is incorrectly discarded. 
+Option `--min-protected-haplotype-posterior` specifies the minimum posterior probability (phred scale) that a haplotype is present in the samples (according to the calling model) for the haplotype to avoid being removed from consideration; haplotypes with posterior probability less than this may be filtered. Increasing the value of this option results in a greater number of haplotypes being filtered, allowing the haplotype tree to grow to include more candididate alleles, and reducing computational complexity. However, larger values also increase the chance that a true haplotype is incorrectly discarded. 
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --haplotype-extension-threshold 150
+$ octopus -R ref.fa -I reads.bam --min-protected-haplotype-posterior 150
 ```
 
-### Option `--dedup-haplotypes-with-prior-model`
+### Command `--dont-protect-reference-haplotype`
 
-Option `--dedup-haplotypes-with-prior-model` enables (default) or disables use of the haplotype prior model for removing duplicate haplotypes. If this option is enabled then the most probable duplicate haplotype (according the prior model) will be used for evaluation by the calling model, with the remaining duplicates being removed. If this option is disabled then the haplotype with the least non-reference alleles is kept.
-
-```shell
-$ octopus -R ref.fa -I reads.bam --dedup-haplotypes-with-prior-model no
-```
-
-### Option `--protect-reference-haplotype`
-
-Option `--protect-reference-haplotype` enables (default) or disables protection of the reference haplotype during haplotype filtering, and therefore ensures that the reference haplotype is always considered by the calling model.
+Command `--dont-protect-reference-haplotype` disables protection of the reference haplotype during haplotype filtering, and therefore ensures that the reference haplotype is always considered by the calling model.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --protect-reference-haplotype no
+$ octopus -R ref.fa -I reads.bam --dont-protect-reference-haplotype
 ```
 
 ### Option `--bad-region-tolerance`
@@ -1237,12 +1342,12 @@ Option `--model-posterior` enables or disables model posterior evaluation at eac
 $ octopus -R ref.fa -I reads.bam --model-posterior yes
 ```
 
-### Option `--inactive-flank-scoring`
+### Command `--disable-inactive-flank-scoring`
 
-Option `--inactive-flank-scoring` enables or disables an additional step during haplotype likelihood calculation that attempts to correct low likelihoods caused by inactive variation in the flanking regions of the haplotype under evaluation.
+Command `--disable-inactive-flank-scoring` disables an additional step during haplotype likelihood calculation that attempts to correct low likelihoods caused by inactive variation in the flanking regions of the haplotype under evaluation.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --inactive-flank-scoring no
+$ octopus -R ref.fa -I reads.bam --disable-inactive-flank-scoring
 ```
 
 ### Option `--model-mapping-quality`
@@ -1265,6 +1370,14 @@ $ octopus -R ref.fa -I reads.bam --sequence-error-model /path/to/my/error.model 
 **Notes**
 
 * The same error model is used for all input reads. 
+
+### Option `--max-indel-errors`
+
+Option `--max-indel-errors` specifies the maximum number of indel errors in an individual read fragement that can be accuratly modelled by the haplotype likelihood model. Larger values usually require greater computational resources (determined by your systems available SIMD instructions).
+
+```shell
+$ octopus -R ref.fa -I reads.bam --max-indel-errors 32
+```
 
 ### Option `--max-vb-seeds`
 
@@ -1495,12 +1608,12 @@ $ octopus -R ref.fa -I reads.bam --caller cell --dropout-concentration 0.5
 
 ## Variant filtering options
 
-### Option `--call-filtering`
+### Command `--disable-call-filtering`
 
-Option `--call-filtering` (short `-f`) enables or disables variant call filtering.
+Command `--disable-call-filtering` disables variant call filtering.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam -f off
+$ octopus -R ref.fa -I reads.bam --disable-call-filtering
 ```
 
 ### Option `--filter-expression`
@@ -1535,12 +1648,12 @@ Option `--refcall-filter-expression` sets the threshold filter expression to use
 $ octopus -R ref.fa -I reads.bam --refcall --refcall-filter-expression "QUAL < 10"
 ```
 
-### Command `--use-calling-reads-for-filtering`
+### Command `--use-preprocessed-reads-for-filtering`
 
-Command `--use-calling-reads-for-filtering` forces use of the same read pre-processing steps used for calling variants for filtering variants; otherwise all well-formed reads are used for filtering.
+Command `--use-preprocessed-reads-for-filtering` forces use of the same read pre-processing steps used for calling variants for filtering variants; otherwise all well-formed reads are used for filtering.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --use-calling-reads-for-filtering
+$ octopus -R ref.fa -I reads.bam --use-preprocessed-reads-for-filtering
 ```
 
 ### Command `--keep-unfiltered-calls`
