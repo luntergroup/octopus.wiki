@@ -156,7 +156,7 @@
     * [Option `--filter-vcf`](#option---filter-vcf)
     * [Option `--forest-file`](#option---forest-file)
     * [Option `--somatic-forest-file`](#option---somatic-forest-file)
-    * [Option `--min-forest-quality`](#option---min-forest-forest)
+    * [Option `--min-forest-quality`](#option---min-forest-quality)
 
 ## General options
 
