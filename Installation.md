@@ -1,6 +1,22 @@
 Octopus can be built and installed on most Unix based systems (Linux, OS X). Windows has not been tested.
 
-### Quick installation with Python3
+### TL;DR
+
+Is the recommend way to install Octopus for most users is:
+
+```shell
+$ git clone -b master https://github.com/luntergroup/octopus.git
+$ octopus/scripts/install.py --install-dependencies --download-forests
+```
+
+You can then add `octopus` to your `PATH`:
+
+```shell
+$ echo 'export PATH='$(pwd)'/octopus/bin:$PATH' >> ~/.bash_profile
+$ source ~/.bash_profile
+```
+
+### Installation with Python installer
 
 First clone the git repository in your preferred directory:
 
@@ -46,7 +62,7 @@ You can also request all dependencies to be installed locally:
 $ ./scripts/install.py --install-dependencies
 ```
 
-### Installing with CMake
+### Installing manually with CMake
 
 If Python3 isn't available, the binaries can be installed manually with [CMake](https://cmake.org):
 
