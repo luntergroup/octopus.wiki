@@ -34,6 +34,6 @@ Coloring alignments by `HP` is a useful way to visualise realigned evidence BAMs
 
 [[images/tagged_evidence_bam.png]]
 
-In this example we see reads realigned to a HLA-C region. Since all the variants in this region are contained in the same phase set (calls were produced using `--phasing-level aggressive`), we can easily see that all heterozygous variant alleles occur on the same haplotype, other than a single bi-allelic allele. The read coloured green was not assigned uniquely to either called haplotype, and is likely miss-mapped. 
+In this example we see reads realigned to a HLA-C region. Since all the variants in this region are contained in the same phase set (calls were produced using `--lagging-level AGGRESSIVE`), we can easily see that all heterozygous variant alleles occur on the same haplotype, other than a single bi-allelic allele. The read coloured green was not assigned uniquely to either called haplotype, and is likely miss-mapped. 
 
-By default, only reads supporting regions containing called variation are realigned. However, Octopus can also copy reads overlapping regions where no variation was called using the `--full-bamout` command. Only primary reads are used for BAM realignment.
+By default, only reads supporting regions containing called variation are realigned. However, Octopus can also copy reads overlapping regions where no variation was called using the `--bamout-type FULL` command. Only primary reads are used for BAM realignment.
