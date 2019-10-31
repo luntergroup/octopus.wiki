@@ -25,12 +25,12 @@ Octopus adds several useful annotations to realigned reads:
 
 * **MD** Reference free alignments. As defined in the [SAM specficiation](https://samtools.github.io/hts-specs/SAMtags.pdf).
 * **md** Like MD but alignment is relative to the inferred haplotype rather than the reference (i.e. mismatches are inferred sequencing errors).
-* **hi** The ID of the inferred haplotype (integer starting from 0).
+* **HP** The ID of the inferred haplotype (integer starting from 0).
 * **hc** The CIGAR alignment to the inferred haplotype.
 
-The "hi" annotation is computed by calculating the maximum likelihood alignment of the read to each of the called haplotypes. Reads with the same "hi" value are therefore inferred to originate from the same haplotypes provided they are all contained within the same phase set (defined in the output VCF). Reads that cannot be unambiguously assigned to a unique called haplotype are assigned a "hi" equal to the ploidy of the genotyped region.
+The `HP` annotation is computed by calculating the maximum likelihood alignment of the read to each of the called haplotypes. Reads with the same `HP` value are therefore inferred to originate from the same haplotypes provided they are all contained within the same phase set (defined in the output VCF). Reads that cannot be unambiguously assigned to a unique called haplotype are assigned a "hi" equal to the ploidy of the genotyped region.
 
-Coloring alignments by "hi" is a useful way to visualise realigned evidence BAMs:
+Coloring alignments by `HP` is a useful way to visualise realigned evidence BAMs:
 
 [[images/tagged_evidence_bam.png]]
 
