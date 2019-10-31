@@ -23,9 +23,12 @@ Evidence BAMs with the same names as the input BAMs will be written to this dire
 
 Octopus adds several useful annotations to realigned reads:
 
+| Name        | Description           | Sample specific?  |
+| ------------- |:-------------:| -----:|
+| AC      | Number of called `ALT` allele | Yes |
 * **MD** Reference free alignments. As defined in the [SAM specficiation](https://samtools.github.io/hts-specs/SAMtags.pdf).
 * **md** Like MD but alignment is relative to the inferred haplotype rather than the reference (i.e. mismatches are inferred sequencing errors).
-* **HP** The ID of the inferred haplotype (integer starting from 0).
+* **HP** A list (`,` separated) of haplotype IDs that the read is inferred to originate from. A haplotype ID, which is zero-indexed, corresponds to column in the `GT` field of the affiliated phased VCF.
 * **hc** The CIGAR alignment to the inferred haplotype.
 
 The `HP` annotation is computed by calculating the maximum likelihood alignment of the read to each of the called haplotypes. Reads with the same `HP` value are therefore inferred to originate from the same haplotypes provided they are all contained within the same phase set (defined in the output VCF). Reads that cannot be unambiguously assigned to a unique called haplotype are assigned a "hi" equal to the ploidy of the genotyped region.
