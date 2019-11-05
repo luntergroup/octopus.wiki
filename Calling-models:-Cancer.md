@@ -28,7 +28,7 @@ Be aware that without a normal sample, somatic mutation classification power is 
 
 #### VCF output
 
-By default both germline and somatic variants are called, somatic mutations are tagged with the `SOMATIC` INFO field. The FORMAT `GT` field always puts somatic alleles after germline alleles. For example, two segregating somatic haplotypes in a diploid sample would be represented like:
+By default both germline and somatic variants are called, somatic mutations are tagged with the `SOMATIC` INFO field. The `GT` fields for `SOMATIC` variants and any other variants in the same phase set (`PS`) are augmented with the number of unique somatic haplotypes inferred. For example, two segregating somatic haplotypes in a diploid sample would be represented like:
 
 ```
 #CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	NA12878
