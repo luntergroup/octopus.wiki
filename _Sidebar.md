@@ -11,6 +11,7 @@
     * [Trio](https://github.com/luntergroup/octopus/wiki/Calling-models:-Trio)
     * [Cancer](https://github.com/luntergroup/octopus/wiki/Calling-models:-Cancer)
     * [Polyclone](https://github.com/luntergroup/octopus/wiki/Calling-models:-Polyclone)
+    * [Cell](https://github.com/luntergroup/octopus/wiki/Calling-models:-Cell)
   * [Best practices](https://github.com/luntergroup/octopus/wiki/Best-practices)
   * [How to](https://github.com/luntergroup/octopus/wiki/How-to)
     * [Call targeted regions](https://github.com/luntergroup/octopus/wiki/How-to:-Call-targeted-regions)
