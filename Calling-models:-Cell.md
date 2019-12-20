@@ -84,7 +84,7 @@ The algorithm is called with the root node of the phylogeny `serialise("", ROOT)
    /   \
   1     2
 
-(0(1)2))
+(0(1)(2))
 ```
 
 ```
