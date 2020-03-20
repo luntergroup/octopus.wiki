@@ -6,7 +6,7 @@ Is the recommend way to install Octopus for most users is:
 
 ```shell
 $ git clone -b master https://github.com/luntergroup/octopus.git
-$ octopus/scripts/install.py --install-dependencies --download-forests
+$ octopus/scripts/install.py --dependencies --forests
 ```
 
 You can then add `octopus` to your `PATH`:
@@ -59,7 +59,7 @@ If anything goes wrong with the build process and you need to start again, be su
 You can also request all dependencies to be installed locally:
 
 ```shell
-$ ./scripts/install.py --install-dependencies
+$ ./scripts/install.py --dependencies
 ```
 
 ### Installing manually with CMake
