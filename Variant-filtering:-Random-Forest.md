@@ -1,7 +1,7 @@
 Octopus provides a powerful way to classify variant calls with random forests using the [Ranger](https://github.com/imbs-hl/ranger) random forest library. Pre-trained random forests are available on [Google Cloud](https://console.cloud.google.com/storage/browser/luntergroup/octopus/forests/?project=parabolic-eon-208710). Currently there are forests for germline and somatic variants. You can easily obtain the forests using the Python install script:
 
 ```shell
-$ ./scripts/install.py --download
+$ ./scripts/install.py --forests
 ```
 
 will download the forests into `octopus/resources/forests/`. The provided forests are suitable for calling typical diploid germline and cancer data. They *may* work well for other types of samples but this is untested. 
