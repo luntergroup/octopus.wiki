@@ -64,7 +64,7 @@ $ octopus -R hs37d5.fa -I NA12878.bam -o octopus.NA12878.bcf
 $ octopus -R hs37d5.fa -I NA12891.bam -o octopus.NA12891.bcf
 $ octopus -R hs37d5.fa -I NA12892.bam -o octopus.NA12892.bcf
 $ octopus -R hs37d5.fa -I NA12892.bam NA12891.bam NA12892.bam \
- -g off -a off --repeat-candidate-generator off \
+ --disable-denovo-variant-discovery \
  -c octopus.NA12878.bcf octopus.NA12891.bcf octopus.NA12892.bcf \
  -o octopus.joint.bcf
 ```
