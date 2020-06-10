@@ -48,12 +48,13 @@ For both paired and tumour-only calling, octopus reports two quality scores for 
 
 The difference between `QUAL` and `PP` indicates the uncertainty in the calls classification; a call may have high `QUAL` but low `PP` if the classification is uncertain (common in tumour-only calling or if the normal coverage is low). `PP` should always be less than `QUAL` in theory.
 
-#### `MAP_VAF` and `VAF_CR`
+#### `HPC`, `MAP_HF` and `HF_CR`
 
-Octopus infers a probability distribution over haplotype frequencies, including any somatic haplotypes. For each `SOMATIC` variant, two statistics are reported that indicate the somatic variant allele frequency (VAF):
+Octopus infers a probability distribution over haplotype frequencies, including any somatic haplotypes. For each variant in a phase-block with a `SOMATIC` variant, three statistics are reported that relate to haplotype frequency (per haplotype).
 
-  * `MAP_VAF` (`FORMAT`) is the [Maximum a Posteriori](https://en.wikipedia.org/wiki/Maximum_a_posteriori_estimation) VAF point estimate.
-  * `VAF_CR` (`FORMAT`) is a [credible interval](https://en.wikipedia.org/wiki/Credible_interval) of the VAF. The mass of the credible interval is specified by `--credible-mass`. The credible interval gives you an indication of how certain the MAP_VAF estimate is; A very narrow interval means the MAP estimate is very certain, a wide interval means it is uncertain.
+  * `HPC` is the Dirichlet posterior pseudo-count. Note that this count includes the prior count so should not be taken to mean the empirical count.
+  * `MAP_HF` (`FORMAT`) is the [Maximum a Posteriori](https://en.wikipedia.org/wiki/Maximum_a_posteriori_estimation) haplotype frequency point estimate.
+  * `HF_CR` (`FORMAT`) is a [credible interval](https://en.wikipedia.org/wiki/Credible_interval) of the haplotypes frequency. The mass of the credible interval is specified by `--credible-mass`. The credible interval gives you an indication of how certain the MAP_HF estimate is; A very narrow interval means the MAP estimate is very certain, a wide interval means it is uncertain.
 
 #### Performance considerations
 
