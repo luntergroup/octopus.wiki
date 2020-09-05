@@ -4,14 +4,13 @@
     * [Command `--help`](#command---help)
     * [Command `--version`](#command---version)
     * [Option `--config`](#option---config)
-    * [Command `--show-options`](#command---options)
     * [Option `--debug`](#option---debug)
     * [Option `--trace`](#option---trace)
     * [Option `--working-directory`](#option---working-directory)
     * [Command `--resolve-symlinks`](#command---resolve-symlinks)
     * [Option `--threads`](#option---threads)
-    * [Option `--max-reference-cache-footprint`](#option---max-reference-cache-footprint)
-    * [Option `--target-read-buffer-footprint`](#option---target-read-buffer-footprint)
+    * [Option `--max-reference-cache-memory`](#option---max-reference-cache-memory)
+    * [Option `--target-read-buffer-memory`](#option---target-read-buffer-memory)
     * [Option `--target-working-memory`](#option---target-working-memory)
     * [Option `--max-open-read-files`](#option---max-open-read-files)
     * [Option `--temp-directory-prefix`](#option---temp-directory-prefix)
@@ -29,7 +28,6 @@
     * [Option `--output`](#option---output)
     * [Option `--contig-output-order`](#command---contig-output-order)
     * [Command `--sites-only`](#command---sites-only)
-    * [Command `--legacy`](#option---legacy)
     * [Option `--bamout`](#option---bamout)
     * [Option `--bamout-type`](#option--bamout-type)
     * [Option `--pedigree`](#option---pedigree)
@@ -39,6 +37,7 @@
     * [Option `--bad-region-tolerance`](#option---bad-region-tolerance)
 * [Read pre-processing options](#read-pre-processing-options)
     * [Command `--disable-read-preprocessing`](#command---disable-read-preprocessing)
+    * [Option `--max-base-quality`](#option---max-base-quality)
     * [Option `--mask-low-quality-tails`](#option---mask-low-quality-tails)
     * [Option `--mask-tails`](#option---mask-tails)
     * [Command `--mask-soft-clipped-bases`](#command---mask-soft-clipped-bases)
@@ -81,10 +80,11 @@
     * [Command `--disable-assembly-candidate-generator`](#command---disable-assembly-candidate-generator)
     * [Option `--source-candidates`](#option---source-candidates)
     * [Option `--source-candidates-file`](#option---source-candidates-file)
-    * [Option `--min-source-quality`](#option---min-source-quality)
+    * [Option `--min-source-candidate-quality`](#option---min-source-candidate-quality)
     * [Command `--use-filtered-source-candidates`](#command---use-filtered-source-candidates)
     * [Option `--min-pileup-base-quality`](#option---min-base-quality)
     * [Option `--min-supporting-reads`](#option---min-supporting-reads)
+    * [Command `--allow-pileup-candidates-from-likely-misaligned-reads`](#command---allow-pileup-candidates-from-likely-misaligned-reads)
     * [Option `--max-variant-size`](#option---max-variant-size)
     * [Option `--kmer-sizes`](#option---kmer-sizes)
     * [Option `--num-fallback-kmers`](#option---num-fallback-kmers)
@@ -93,6 +93,7 @@
     * [Option `--max-assemble-region-overlap`](#option---max-assemble-region-overlap)
     * [Command `--assemble-all`](#command---assemble-all)
     * [Option `--assembler-mask-base-quality`](#option---assembler-mask-base-quality)
+    * [Command `--allow-cycles`](#command---allow-cycles)
     * [Option `--min-kmer-prune`](#option---min-kmer-prune)
     * [Option `--max-bubbles`](#option---max-bubbles)
     * [Option `--min-bubble-score`](#option---min-bubble-score)
@@ -116,11 +117,12 @@
     * [Option `--refcall`](#option---refcall)
     * [Option `--refcall-block-merge-quality`](#option---refcall-block-merge-quality)
     * [Option `--min-refcall-posterior`](#option---min-refcall-posterior)
+    * [Option `--max-refcall-posterior`](#option---max-refcall-posterior)
     * [Option `--snp-heterozygosity`](#option---snp-heterozygosity)
     * [Option `--snp-heterozygosity-stdev`](#option---snp-heterozygosity-stdev)
     * [Option `--indel-heterozygosity`](#option---indel-heterozygosity)
     * [Option `--max-genotypes`](#option---max-genotypes)
-    * [Option `--max-joint-genotypes`](#option---max-joint-genotypes)
+    * [Option `--max-genotype-combinations`](#option---max-genotype-combinations)
     * [Command `--use-uniform-genotype-priors`](#command---use-uniform-genotype-priors)
     * [Command `--use-independent-genotype-priors`](#command---use-independent-genotype-priors)
     * [Option `--model-posterior`](#option---model-posterior)
@@ -129,13 +131,15 @@
     * [Option `--sequence-error-model`](#option---sequence-error-model)
     * [Option `--max-vb-seeds`](#option---max-vb-seeds)
     * [Option `--max-indel-errors`](#option---max-indel-errors)
+    * [Command `--use-wide-hmm-scores`](#command---use-wide-hmm-scores)
     * [Option `--read-linkage`](#option---read-linkage)
     * [Option `--min-phase-score`](#option---min-phase-score)
+    * [Command `--[Command `--use-wide-hmm-scores`](#command---use-wide-hmm-scores)`](#command---[Command `--use-wide-hmm-scores`](#command---use-wide-hmm-scores))
 * [Cancer calling model options](#cancer-variant-calling-options)
-    * [Option `--normal-sample`](#option---normal-sample)
+    * [Option `--normal-samples`](#option---normal-samples)
     * [Option `--max-somatic-haplotypes`](#option---max-somatic-haplotypes)
-    * [Option `--somatic-snv-mutation-rate`](#option---somatic-snv-mutation-rate)
-    * [Option `--somatic-indel-mutation-rate`](#option---somatic-indel-mutation-rate)
+    * [Option `--somatic-snv-prior`](#option---somatic-snv-prior)
+    * [Option `--somatic-indel-prior`](#option---somatic-indel-prior)
     * [Option `--min-expected-somatic-frequency`](#option---min-expected-somatic-frequency)
     * [Option `--min-credible-somatic-frequency`](#option---min-credible-somatic-frequency)
     * [Option `--tumour-germline-concentration`](#option---tumour-germline-concentration)
@@ -146,16 +150,22 @@
 * [Trio calling model options](#trio-variant-calling-options)
     * [Option `--maternal-sample`](#option---maternal-sample)
     * [Option `--paternal-sample`](#option---paternal-sample)
-    * [Option `--denovo-snv-mutation-rate`](#option---denovo-snv-mutation-rate)
-    * [Option `--denovo-indel-mutation-rate`](#option---denovo-indel-mutation-rate)
+    * [Option `--denovo-snv-prior`](#option---denovo-snv-prior)
+    * [Option `--denovo-indel-prior`](#option---denovo-indel-prior)
     * [Option `--min-denovo-posterior`](#option---min-denovo-posterior)
     * [Command `--denovos-only`](#command---denovos-only)
 * [Polyclone calling model options](#polyclone-variant-calling-options)
     * [Option `--max-clones`](#option---max-clones)
     * [Option `--min-clone-frequency`](#option---min-clone-frequency)
+    * [Option `--clone-prior`](#option---clone-prior)
+    * [Option `--clone-concentration`](#option---clone-concentration)
 * [Cell calling model options](#cell-variant-calling-options)
-    * [Option `--max-phylogeny-size`](#option---max-phylogeny-size)
+    * [Option `--max-copy-loss`](#option---max-copy-loss)
+    * [Option `--max-copy-gain`](#option---max-copy-gain)
+    * [Option `--somatic-cnv-prior`](#option---somatic-cnv-prior)
     * [Option `--dropout-concentration`](#option---dropout-concentration)
+    * [Option `--sample-dropout-concentration`](#option---sample-dropout-concentration)
+    * [Option `--phylogeny-concentration`](#option---phylogeny-concentration)
 * [Variant filtering options](#variant-filtering-options)
     * [Command `--disable-call-filtering`](#command---disable-call-filtering)
     * [Option `--filter-expression`](#option---filter-expression)
@@ -169,6 +179,7 @@
     * [Option `--forest-file`](#option---forest-file)
     * [Option `--somatic-forest-file`](#option---somatic-forest-file)
     * [Option `--min-forest-quality`](#option---min-forest-quality)
+    * [Command `--use-germline-forest-for-somatic-normals`](#command---use-germline-forest-for-somatic-normals)
 
 ## General options
 
@@ -212,30 +223,12 @@ Boost: 1_70
 
 ### Option `--config`
 
-Option `--config` is used to specigy [coniguration files](https://github.com/luntergroup/octopus/wiki/How-to:-Use-configs).
+Option `--config` is used to specify [configuration files](https://github.com/luntergroup/octopus/wiki/How-to:-Use-configs).
 
 ```shell
 $ octopus ---config myconfig.txt
 ```
 
-### Command `--show-options`
-
-Command `--show-options` forces Octopus to display the value of all command line options in the startup banner.
-
-```shell
-$ octopus --options -R ref.fa -I reads.bam
-
-[2019-08-08 20:24:38] <INFO> ------------------------------------------------------------------------
-[2019-08-08 20:24:38] <INFO> octopus v0.6.3-beta (develop e7205439)
-[2019-08-08 20:24:38] <INFO> Copyright (c) 2015-2019 University of Oxford
-[2019-08-08 20:24:38] <INFO> ------------------------------------------------------------------------
-[2019-08-08 20:24:38] <INFO> Program options: adapter-masking=yes allow-marked-duplicates=no allow-octopus-duplicates=no allow-qc-fails=no allow-secondary-alignments=no allow-supplementary-alignments=no assemble-all=no assembler-mask-base-quality=10 assembly-candidate-generator=yes backtrack-level=NONE bad-region-tolerance=NORMAL bamout-type=MINI call-filtering=yes caller="population" consider-unmapped-reads=no contig-output-order=REFERENCE_INDEX contig-ploidies[0]=Y=1 contig-ploidies[1]=chrY=1 contig-ploidies[2]=MT=1 contig-ploidies[3]=chrM=1 dedup-haplotypes-with-prior-model=yes denovo-filter-expression="QUAL < 50 | PP < 40 | GQ < 20 | MQ < 30 | AF < 0.1 | SB > 0.95 | BQ < 20 | DP < 10 | DC > 1 | MF > 0.2 | FRF > 0.5 | MP < 30 | MQ0 > 2" denovo-indel-mutation-rate=1e-09 denovo-snv-mutation-rate=1.3e-08 denovos-only=no disable-downsampling=no downsample-above=1000 downsample-target=500 dropout-concentration=2 extension-level=NORMAL fallback-kmer-gap=10 fast=no filter-expression="QUAL < 10 | MQ < 10 | MP < 10 | AF < 0.05 | SB > 0.98 | BQ < 15 | DP < 1" good-base-quality=20 haplotype-extension-threshold=100 haplotype-holdout-threshold=2500 haplotype-overflow=200000 ignore-pileup-candidates-from-misaligned-reads=yes ignore-unmapped-contigs=no inactive-flank-scoring=yes indel-heterozygosity=0.0001 keep-unfiltered-calls=no kmer-sizes[0]=10 kmer-sizes[1]=15 kmer-sizes[2]=20 lagging-level=NORMAL legacy=no mask-3prime-shifted-soft-clipped-heads=no mask-inverted-soft-clipping=no mask-soft-clipped-boundary-bases=2 max-assemble-region-overlap=200 max-bubbles=30 max-clones=3 max-genotypes=5000 max-haplotypes=200 max-holdout-depth=20 max-indel-errors=16 max-joint-genotypes=1000000 max-open-read-files=250 max-phylogeny-size=3 max-reference-cache-footprint=500MB max-region-to-assemble=400 max-somatic-haplotypes=2 max-variant-size=2000 max-vb-seeds=12 min-base-quality=20 min-bubble-score=2 min-candidate-credible-vaf-probability=0.75 min-clone-frequency=0.01 min-credible-somatic-frequency=0.01 min-denovo-posterior=3 min-expected-somatic-frequency=0.03 min-forest-quality=3 min-good-bases=20 min-kmer-prune=2 min-mapping-quality=20 min-phase-score=10 min-refcall-posterior=2 min-somatic-posterior=0.5 min-variant-posterior=1 model-mapping-quality=yes no-adapter-contaminated-reads=no no-reads-with-distant-segments=no no-reads-with-unmapped-segments=no normal-contamination-risk=LOW num-fallback-kmers=10 one-based-indexing=no *options=true organism-ploidy=2 overlap-masking=yes pileup-candidate-generator=yes protect-reference-haplotype=yes read-filtering=yes read-linkage=PAIRED read-transforms=yes *reads[0]="reads.bam" refcall-block-merge-threshold=10 refcall-filter-expression="QUAL < 2 | GQ < 20 | MQ < 10 | DP < 10 | MF > 0.2" *reference="ref.fa" repeat-candidate-generator=yes sequence-error-model="PCR-free.HiSeq-2500" sites-only=no snp-heterozygosity=0.001 snp-heterozygosity-stdev=0.01 soft-clip-masking=yes somatic-credible-mass=0.9 somatic-filter-expression="QUAL < 2 | GQ < 20 | MQ < 30 | SMQ < 40 | SB > 0.9 | SD > 0.9 | BQ < 20 | DP < 3 | MF > 0.2 | NC > 1 | FRF > 0.5" somatic-indel-mutation-rate=1e-06 somatic-snv-mutation-rate=0.0001 somatics-only=no target-read-buffer-footprint=6GB temp-directory-prefix="octopus-temp" tumour-germline-concentration=1.5 use-calling-reads-for-filtering=no use-filtered-source-candidates=no use-independent-genotype-priors=no use-uniform-genotype-priors=no variant-discovery-protocol=ILLUMINA very-fast=no
-[2019-08-08 20:24:38] <INFO> ------------------------------------------------------------------------
-```
-
-**Notes**
-
-* Modified options are prefixed with a `*`.
 
 ### Option `--trace`
 
@@ -272,21 +265,21 @@ $ octopus -R ref.fa -I reads.bam --resolve-symlinks
 
 ### Option `--threads`
 
-Option `--threads` is used to enable [multithreaded execution](https://github.com/luntergroup/octopus/wiki/How-to:-Use-multiple-threads). The option accepts a positive integer arguement that specifies the maximum number of threads to use:
+Option `--threads` is used to enable [multithreaded execution](https://github.com/luntergroup/octopus/wiki/How-to:-Use-multiple-threads). The option accepts a positive integer argument that specifies the maximum number of threads to use:
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --threads 4 # use maximum of 4 threads
 ```
 
-If no arguement is provided then automatic thread handling is used. This may be greater than the number of system threads.
+If no argument is provided then automatic thread handling is used. This may be greater than the number of system threads.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --threads #automatic thread handling
 ```
 
-### Option `--max-reference-cache-footprint`
+### Option `--max-reference-cache-memory`
 
-Option `--max-reference-cache-footprint` (short `-X`) controls the size of the buffer used for reference caching, and is therefore one way to [control memory use](https://github.com/luntergroup/octopus/wiki/How-to:-Adjust-memory-consumption). The option accepts a non-negative integer arguement in bytes, and an optional unit specifier.
+Option `--max-reference-cache-memory` (short `-X`) controls the size of the buffer used for reference caching, and is therefore one way to [control memory use](https://github.com/luntergroup/octopus/wiki/How-to:-Adjust-memory-consumption). The option accepts a non-negative integer argument in bytes, and an optional unit specifier.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam -X 0 # disable reference caching
@@ -296,12 +289,12 @@ $ octopus -R ref.fa -I reads.bam -X 1g # reference cache is 1 gigabyte
 **Notes**
 
 * Capitisation of the units is ignored.
-* An arguement of `0` disables reference caching.
+* An argument of `0` disables reference caching.
 * The buffer size never exceeds the size of the reference.
 
-### Option `--target-read-buffer-footprint`
+### Option `--target-read-buffer-memory`
 
-Option `--target-read-buffer-footprint` (short `-B`) controls the size of the memory buffer used for input sequencing reads, and is therefore one way to [control memory use](https://github.com/luntergroup/octopus/wiki/How-to:-Adjust-memory-consumption). The option accepts a positive integer arguement in bytes, and an optional unit specifier.
+Option `--target-read-buffer-memory` (short `-B`) controls the size of the memory buffer used for input sequencing reads, and is therefore one way to [control memory use](https://github.com/luntergroup/octopus/wiki/How-to:-Adjust-memory-consumption). The option accepts a positive integer argument in bytes, and an optional unit specifier.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam -B 20G # reference cache is 20 gigabyte
@@ -310,11 +303,11 @@ $ octopus -R ref.fa -I reads.bam -B 20G # reference cache is 20 gigabyte
 **Notes**
 
 * Capitisation of the units is ignored.
-* The minumum read buffer size is `50Mb`; arguements less than this are ignored.
+* The minimum read buffer size is `50Mb`; arguments less than this are ignored.
 
 ### Option `--target-working-memory`
 
-Option `--target-working-memory` sets the target amount of working memory for computation, and is therefore one way to [control memory use](https://github.com/luntergroup/octopus/wiki/How-to:-Adjust-memory-consumption). The option accepts a positive integer arguement in bytes, and an optional unit specifier. The option is not strictly enforced, but is sometimes used to decide whether to switch to lower-memory versions of some methods (possibly at the cost of additional runtime).
+Option `--target-working-memory` sets the target amount of working memory for computation, and is therefore one way to [control memory use](https://github.com/luntergroup/octopus/wiki/How-to:-Adjust-memory-consumption). The option accepts a positive integer argument in bytes, and an optional unit specifier. The option is not strictly enforced, but is sometimes used to decide whether to switch to lower-memory versions of some methods (possibly at the cost of additional runtime).
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --target-working-memory 40Gb
@@ -334,8 +327,8 @@ $ octopus -R ref.fa -I reads.bam --temp-directory-prefix ~/octopus_tmp
 
 **Notes**
 
-* Like all path arguements in Octopus, the arguement is assumed to be relative to the `--working-directory`, unless the path is absolute and exists.
-* If a directory with the prefix already exists, then `-N` is appeneded to the prefix where `N` is the smallest integer such that the resulting path does not exist.
+* Like all path arguments in Octopus, the argument is assumed to be relative to the `--working-directory`, unless the path is absolute and exists.
+* If a directory with the prefix already exists, then `-N` is appended to the prefix where `N` is the smallest integer such that the resulting path does not exist.
 
 ### Option `--reference`
 
@@ -348,11 +341,11 @@ $ octopus -R ref.fa -I reads.bam
 **Notes**
 
 * In addition to the FASTA file, a reference FASTA index file (extension `.fai`) is also required. This must be present in the same directory as the FASTA file.
-* Like all path arguements in Octopus, the arguement is assumed to be relative to the `--working-directory`, unless the path is absolute and exists.
+* Like all path arguments in Octopus, the argument is assumed to be relative to the `--working-directory`, unless the path is absolute and exists.
 
 ### Option `--reads`
 
-Option `--reads` (short `-I`) specifies the input read files (extension `.bam` or `.cram`) used for variant calling. The arguement is a list of file paths. This is a required option (unless `--reads-file` is specified).
+Option `--reads` (short `-I`) specifies the input read files (extension `.bam` or `.cram`) used for variant calling. The argument is a list of file paths. This is a required option (unless `--reads-file` is specified).
 
 ```shell
 $ octopus -R ref.fa -I reads1.bam reads2.bam
@@ -361,9 +354,9 @@ $ octopus -R ref.fa -I reads1.bam reads2.bam
 **Notes**
 
 * Each read file must have a paired index file in the same directory.
-* The option can be specified multiple times on the command line (arguements are concatenated).
-* Can be used in conjunction with `--reads-file` (arguements are concatenated).
-* Like all path arguements in Octopus, the arguement is assumed to be relative to the `--working-directory`, unless the path is absolute and exists.
+* The option can be specified multiple times on the command line (arguments are concatenated).
+* Can be used in conjunction with `--reads-file` (arguments are concatenated).
+* Like all path arguments in Octopus, the argument is assumed to be relative to the `--working-directory`, unless the path is absolute and exists.
 
 
 ### Option `--reads-file`
@@ -390,11 +383,11 @@ $ octopus -R ref.fa -I reads.bam -T chr1 to chrM # as specified in reference ind
 
 * If this option is not specified (and neither is `--regions-file`), then all contigs present in the reference genome index are used.
 * Commas in the position tokens are ignored.
-* The option can be specified multiple times on the command line (arguements are concatenated).
+* The option can be specified multiple times on the command line (arguments are concatenated).
 
 ### Option `--regions-file`
 
-Option `--regions-file` (short `-t`) specifies a file containing a list of genomic regions to call (one per line). The file format can either be plain text (using the same input format as the `--regions` option), or BED format (i.e. tab-seperated). GZipped files are also accepted.
+Option `--regions-file` (short `-t`) specifies a file containing a list of genomic regions to call (one per line). The file format can either be plain text (using the same input format as the `--regions` option), or BED format (i.e. tab-separated). GZipped files are also accepted.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam -t regions.bed
@@ -410,11 +403,11 @@ $ octopus -R ref.fa -I reads.bam -K X Y MT
 
 **Notes**
 
-* The option can be specified multiple times on the command line (arguements are concatenated).
+* The option can be specified multiple times on the command line (arguments are concatenated).
 
 ### Option `--skip-regions-file`
 
-Option `--skip-regions-file` (short `-k`) specifies a file containing a list of genomic regions to skip (one per line). The file format can either be plain text (using the same input format as the `--regions` option), or BED format (i.e. tab-seperated). GZipped files are also accepted.
+Option `--skip-regions-file` (short `-k`) specifies a file containing a list of genomic regions to skip (one per line). The file format can either be plain text (using the same input format as the `--regions` option), or BED format (i.e. tab-separated). GZipped files are also accepted.
 
 ### Command `--one-based-indexing`
 
@@ -459,8 +452,8 @@ $ octopus -R ref.fa -I reads.bam -S sample1 sample2
 
 **Notes**
 
-* If no samples are specified then all samples present in the input read files are used.
-* The option can be specified multiple times on the command line (arguements are concatenated).
+* If no samples are specified, all samples present in the input read files are used.
+* The option can be specified multiple times on the command line (arguments are concatenated).
 
 ### Option `--samples-file`
 
@@ -475,13 +468,13 @@ $ octopus -R ref.fa -I reads.bam -s samples.txt
 Option `--output` (short `-O`) sets the output destination. The file extension is used to determine the output file type (valid types are `.vcf`, `.vcf.gz`, and `.bcf`). If the file type is not recognised then uncompressed VCF is used.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam -O calls.bcf
+$ octopus -R ref.fa -I reads.bam -o calls.bcf
 ```
 
 **Notes**
 
-* If no output is specified then `stdout` is used.
-* Like all path arguements in Octopus, the arguement is assumed to be relative to the `--working-directory`, unless the path is absolute and exists.
+* If no output is specified, `stdout` is used.
+* Like all path arguments in Octopus, the argument is assumed to be relative to the `--working-directory`, unless the path is absolute and exists.
 
 ### Option `--contig-output-order`
 
@@ -499,17 +492,6 @@ Command `--sites-only` removes genotype information from the final output (i.e. 
 $ octopus -R ref.fa -I reads.bam --sites-only
 ```
 
-### Command `--legacy`
-
-Command `--legacy` creates a VCFv4.1 version of the final VCF output. Unlike the [default VCF output](https://github.com/luntergroup/octopus/wiki/VCF-format), the 'legacy' version does not contain spanning deletions.
-
-```shell
-$ octopus -R ref.fa -I reads.bam -o calls.vcf --legacy # creates "calls.legacy.vcf"
-```
-
-**Notes**
-
-* The `--legacy` command is only allowed if the final output is written to file (i.e. with `--output`).
 
 ### Option `--bamout`
 
@@ -586,7 +568,7 @@ $ octopus -R ref.fa -I reads.bam -o calls.bcf --data-profile reads.profile.csv
 
 ### Option `--bad-region-tolerance`
 
-Option `--bad-region-tolerance` specifies the user tolerance for regions that may be uncallable (e.g. due to mapping errors) and slow down calling. The possible arguements are:
+Option `--bad-region-tolerance` specifies the user tolerance for regions that may be 'uncallable' (e.g. due to mapping errors) and slow down calling. The possible arguments are:
 
 * `LOW` Low tolerance to bad regions.
 * `NORMAL` Default tolerance to bad regions.
@@ -606,6 +588,14 @@ Command `--disable-read-preprocessing` can be used to disable all optional read 
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --disable-read-preprocessing
+```
+
+### Option `--max-base-quality`
+
+Option `--max-base-quality` caps the base quality of all input reads.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --max-base-quality 40
 ```
 
 ### Option `--mask-low-quality-tails`
@@ -687,7 +677,7 @@ $ octopus -R ref.fa -I reads.bam --disable-overlap-masking
 
 **Notes**
 
-* All but of of the overlapping read bases are masked, leaving one base untouched. If two segements are overlapping, then half of the 5' bases of each segment are masked.
+* All but of the overlapping read bases are masked, leaving one base untouched. If two segments are overlapping, then half of the 5' bases of each segment are masked.
 
 ### Command `--split-long-reads`
 
@@ -699,7 +689,7 @@ $ octopus -R ref.fa -I reads.bam --max-read-length 200 --split-long-reads
 
 ### Command `--consider-unmapped-reads`
 
-Command `--consider-unmapped-reads` turns off the read filter thay removes reads marked as unmapped in the input alignments.
+Command `--consider-unmapped-reads` turns off the read filter that removes reads marked as unmapped in the input alignments.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --consider-unmapped-reads
@@ -779,7 +769,7 @@ $ octopus -R ref.fa -I reads.bam --allow-octopus-duplicates
 
 ### Option `--duplicate-read-detection-policy`
 
-Option `--duplicate-read-detection-policy` specifies approach to use for detecting [duplicate reads](https://github.com/luntergroup/octopus/wiki/Frequently-Asked-Questions#should-i-deduplicate-my-input-bams). Possuble arguements are:
+Option `--duplicate-read-detection-policy` specifies approach to use for detecting [duplicate reads](https://github.com/luntergroup/octopus/wiki/Frequently-Asked-Questions#should-i-deduplicate-my-input-bams). Possible arguments are:
 
 * `RELAXED` Require 5' mapping co-ordinate matches **and** identical cigar strings.
 * `AGGRESSIVE` Require 5' mapping co-ordinate matches only.
@@ -790,7 +780,7 @@ $ octopus -R ref.fa -I reads.bam --duplicate-read-detection-policy AGGRESSIVE
 
 ### Command `--allow-secondary-alignments`
 
-Command `--allow-secondary-alignments` disables the filter that removes reads that are marked as secondary alignements in the input alignments. The default behaviour is to remove reads marked secondary.
+Command `--allow-secondary-alignments` disables the filter that removes reads that are marked as secondary alignments in the input alignments. The default behaviour is to remove reads marked secondary.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --allow-secondary-alignments
@@ -798,7 +788,7 @@ $ octopus -R ref.fa -I reads.bam --allow-secondary-alignments
 
 ### Command `--allow-supplementary-alignments`
 
-Command `--allow-supplementary-alignments` disables the filter that removes reads that are marked as supplementary alignements in the input alignments. The default behaviour is to remove reads marked supplementary.
+Command `--allow-supplementary-alignments` disables the filter that removes reads that are marked as supplementary alignments in the input alignments. The default behaviour is to remove reads marked supplementary.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --allow-supplementary-alignments
@@ -822,7 +812,7 @@ $ octopus -R ref.fa -I reads.bam --allow-reads-with-good-decoy-supplementary-ali
 
 ### Command `--no-reads-with-unplaced-or-unlocalized-supplementary-alignments`
 
-Command `--no-reads-with-unplaced-or-unlocalized-supplementary-alignments` actives the read filter that removes any reads with supplementary alignments (i.e. `SA` SAM tag) to unplaced or  unlocalized contigs.
+Command `--no-reads-with-unplaced-or-unlocalized-supplementary-alignments` actives the read filter that removes any reads with supplementary alignments (i.e. `SA` SAM tag) to unplaced or unlocalized contigs.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --no-reads-with-unplaced-or-unlocalized-supplementary-alignments
@@ -896,10 +886,10 @@ $ octopus -R ref.fa -I reads.bam --use-same-read-profile-for-all-samples
 
 ### Option `--variant-discovery-mode`
 
-Option `--variant-discovery-mode` specifies the thresholds used for candidate variant dicovery, which affects the overall sensitivity of the generators. Possible values are:
+Option `--variant-discovery-mode` specifies the thresholds used for candidate variant discovery, which affects the overall sensitivity of the generators. Possible values are:
 
 * `ILLUMINA` The default mode, for Illumina quality reads.
-* `PACBIO` For PacBio quality reads - requires more observations to propose a candidate, particuarly indel candidates.
+* `PACBIO` For PacBio quality reads - requires more observations to propose a candidate, particular indel candidates.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --variant-discovery-mode PACBIO
@@ -956,17 +946,17 @@ where `vcfs.txt` may contain, for example
 /path/to/vcfs/callsB.bcf
 ```
 
-### Option `--min-source-quality`
+### Option `--min-source-candidate-quality`
 
-Option `--min-source-quality` specifies the minimum `QUAL` score for a user provided source variant (see `--source-candidates` and `--source-candidates-file`) to be added to the final candidate variant list; any records with `QUAL` less than this will not be considered.
+Option `--min-source-candidate-quality` specifies the minimum `QUAL` score for a user provided source variant (see `--source-candidates` and `--source-candidates-file`) to be added to the final candidate variant list; any records with `QUAL` less than this will not be considered.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam -c calls.vcf.gz --min-source-quality 10
+$ octopus -R ref.fa -I reads.bam -c calls.vcf.gz --min-source-candidate-quality 10
 ```
 
 ### Command `--use-filtered-source-candidates`
 
-Command `--use-filtered-source-candidates` specifies allows variants in the user-provided candidate variants (see `--source-candidates` and `--source-candidates-file`) that are marked as filtered (acording to the `FILTER` column) should be added to the final candidate variant list. The default behaviour is to remove filtered variants.
+Command `--use-filtered-source-candidates` specifies allows variants in the user-provided candidate variants (see `--source-candidates` and `--source-candidates-file`) that are marked as filtered (according to the `FILTER` column) should be added to the final candidate variant list. The default behaviour is to remove filtered variants.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam -c calls.vcf.gz --use-filtered-source-candidates
@@ -986,6 +976,14 @@ Option `--min-supporting-reads` specifies the minimum number of supporting reads
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --min-supporting-reads 3
+```
+
+### Command `--allow-pileup-candidates-from-likely-misaligned-reads`
+
+Command `--allow-pileup-candidates-from-likely-misaligned-reads` stops the pileup candidate generator filtering out candidates that are considered likely to originate from read misalignment, which can otherwise result in many false candidates.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --allow-pileup-candidates-from-likely-misaligned-reads
 ```
 
 ### Option `--max-variant-size`
@@ -1031,7 +1029,7 @@ $ octopus -R ref.fa -I reads.bam --max-region-to-assemble 1000
 
 ### Option `--max-assemble-region-overlap`
 
-Option `--max-assemble-region-overlap` specifies the maximum overlap between reference regions used to build local *de novo* assembly graphs. Larger overlaps result in more assembly graphs being constructed and may increase sensitity for variation, at the expense of compute time. 
+Option `--max-assemble-region-overlap` specifies the maximum overlap between reference regions used to build local *de novo* assembly graphs. Larger overlaps result in more assembly graphs being constructed and may increase sensitivity for variation, at the expense of compute time. 
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --max-assemble-region-overlap 100
@@ -1049,10 +1047,18 @@ $ octopus -R ref.fa -I reads.bam --assemble-all
 
 ### Option `--assembler-mask-base-quality`
 
-Option `--assembler-mask-base-quality` specifies the minimum base quality an aligned base should have to avoid being 'masked' (i.e. converted to reference) before being inserted into the local *de novo* assembly graph. Higher values reduce sensitivity to noise and increase the likelhood of finding bubbles in graphs with larger kmer sizes, as the cost of decreased sensitivity at lower kmer sizes. 
+Option `--assembler-mask-base-quality` specifies the minimum base quality an aligned base should have to avoid being 'masked' (i.e. converted to reference) before being inserted into the local *de novo* assembly graph. Higher values reduce sensitivity to noise and increase the likelihood of finding bubbles in graphs with larger kmer sizes, as the cost of decreased sensitivity at lower kmer sizes. 
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --assembler-mask-base-quality 20
+```
+
+### Command `--allow-cycles`
+
+Command `--allow-cycles` forces the assembler to consider assembly graphs containing non-reference cycles, which usually result in false candidates.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --allow-cycles
 ```
 
 ### Option `--min-kmer-prune`
@@ -1128,10 +1134,10 @@ $ octopus -R ref.fa -I reads.bam --max-holdout-depth 0 # no holdouts
 Option `--extension-level` specifies the condition for extending the active haplotype tree with novel alleles. The possible values are:
 
 * `MINIMAL` Only include novel alleles overlapping with overlapping reads. 
-* `NORMAL` Inlcude novel alleles with reads overlapping the rightmost included allele.
+* `NORMAL` Include novel alleles with reads overlapping the rightmost included allele.
 * `AGGRESSIVE` No conditions on extension other than the number of alleles.
 
-More aggressive extension levels result in larger haplotype blocks, which may improve phase lengths and accuracy. However, aggressive extension increases the possability of including novel alleles that cannot be phased with active alleles which will increase compute time.
+More aggressive extension levels result in larger haplotype blocks, which may improve phase lengths and accuracy. However, aggressive extension increases the possibility of including novel alleles that cannot be phased with active alleles which will increase compute time.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --extension-level AGGRESSIVE
@@ -1163,7 +1169,7 @@ $ octopus -R ref.fa -I reads.bam --backtrack-level NORMAL
 
 ### Option `--min-protected-haplotype-posterior`
 
-Option `--min-protected-haplotype-posterior` specifies the minimum posterior probability (phred scale) that a haplotype is present in the samples (according to the calling model) for the haplotype to avoid being removed from consideration; haplotypes with posterior probability less than this may be filtered. Increasing the value of this option results in a greater number of haplotypes being filtered, allowing the haplotype tree to grow to include more candididate alleles, and reducing computational complexity. However, larger values also increase the chance that a true haplotype is incorrectly discarded. 
+Option `--min-protected-haplotype-posterior` specifies the minimum posterior probability (phred scale) that a haplotype is present in the samples (according to the calling model) for the haplotype to avoid being removed from consideration; haplotypes with posterior probability less than this may be filtered. Increasing the value of this option results in a greater number of haplotypes being filtered, allowing the haplotype tree to grow to include more candidate alleles, and reducing computational complexity. However, larger values also increase the chance that a true haplotype is incorrectly discarded. 
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --min-protected-haplotype-posterior 150
@@ -1233,7 +1239,7 @@ HG002:X=1
 
 ### Option `--min-variant-posterior`
 
-Option `--min-variant-posterior` specifies the minimum posterior probability (phred scale) required to call a variant. Candidate variants with posterior probability less than this will not be reported in the final call set.
+Option `--min-variant-posterior` specifies the minimum posterior probability (Phred scale) required to call a variant. Candidate variants with posterior probability less than this will not be reported in the final call set.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --min-variant-posterior 0.5
@@ -1245,12 +1251,12 @@ $ octopus -R ref.fa -I reads.bam --min-variant-posterior 0.5
 
 ### Option `--refcall`
 
-Option `--refcall` can be used to enable reference calling, meaning Octopus will generate a 'gVCF' format output. There are two possible arguements for this option:
+Option `--refcall` can be used to enable reference calling, meaning Octopus will generate a 'gVCF' format output. There are two possible arguments for this option:
 
-* `BLOCKED` Merge adjacent called reference positions with similar quality (see `--refcall-block-merge-threshold`) a single gVCF record.
+* `BLOCKED` Merge adjacent called reference positions with similar quality (see `--refcall-block-merge-quality`) a single gVCF record.
 * `POSITIONAL` Emit a gVCF record for all positions.
 
-If the option is specified but no arguement is provided then `BLOCKED` is assumed.
+If the option is specified but no argument is provide, `BLOCKED` is assumed.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --refcall BLOCKED
@@ -1258,12 +1264,12 @@ $ octopus -R ref.fa -I reads.bam --refcall # same as above
 $ octopus -R ref.fa -I reads.bam --refcall POSITIONAL
 ```
 
-### Option `--refcall-block-merge-threshold`
+### Option `--refcall-block-merge-quality`
 
-Option `--refcall-block-merge-threshold` specifies the quality (phred scale) threshold for merging adjacent called reference positions when `BLOCKED` refcalls are requested; adjacent reference positions with an absolute quality difference less or equal than this will be merged into a block.
+Option `--refcall-block-merge-quality` specifies the quality (Phred scale) threshold for merging adjacent called reference positions when `BLOCKED` refcalls are requested; adjacent reference positions with an absolute quality difference less or equal than this will be merged into a block.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --refcall --refcall-block-merge-threshold 20
+$ octopus -R ref.fa -I reads.bam --refcall --refcall-block-merge-quality 20
 ```
 
 ### Option `--min-refcall-posterior`
@@ -1274,9 +1280,17 @@ Option `--min-refcall-posterior` specifies the minimum posterior probability req
 $ octopus -R ref.fa -I reads.bam --min-refcall-posterior 10
 ```
 
+### Option `--max-refcall-posterior`
+
+Option `--max-refcall-posterior` caps the `QUAL` of all reference calls, which may result in larger reference blocks and smaller gVCF file sizes.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --max-refcall-posterior 100
+```
+
 ### Option `--snp-heterozygosity`
 
-Option `--snp-heterozygosity` specifies the SNV heterozygosity paramater for the Coalesent mutation model, used to assign prior probabilities.
+Option `--snp-heterozygosity` specifies the SNV heterozygosity parameter for the Coalesent mutation model, used to assign prior probabilities.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --snp-heterozygosity 0.1
@@ -1284,7 +1298,7 @@ $ octopus -R ref.fa -I reads.bam --snp-heterozygosity 0.1
 
 ### Option `--snp-heterozygosity-stdev`
 
-Option `--snp-heterozygosity-stdev` specifies the standard deviation of the SNV heterozygosity paramater (see `--snp-heterozygosity`).
+Option `--snp-heterozygosity-stdev` specifies the standard deviation of the SNV heterozygosity parameter (see `--snp-heterozygosity`).
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --snp-heterozygosity-stdev 0.1
@@ -1292,7 +1306,7 @@ $ octopus -R ref.fa -I reads.bam --snp-heterozygosity-stdev 0.1
 
 ### Option `--indel-heterozygosity`
 
-Option `--indel-heterozygosity` specifies the INDEL heterozygosity paramater for the Coalesent mutation model, used to assign prior probabilities.
+Option `--indel-heterozygosity` specifies the INDEL heterozygosity parameter for the Coalesent mutation model, used to assign prior probabilities.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --indel-heterozygosity 0.001
@@ -1306,12 +1320,12 @@ Option `--max-genotypes` specifies the maximum number of candidate genotypes tha
 $ octopus -R ref.fa -I reads.bam --max-genotypes 1000
 ```
 
-### Option `--max-joint-genotypes`
+### Option `--max-genotype-combinations`
 
-Option `--max-joint-genotypes` specifies the maximum number of candidate joint genotype vectors that must be evaluated by the calling model. If there are more possible candidate joint genotype vectors than this value then the algorithm may decide to remove some candidate genotype vectors using heuristics. The number of candidate joint genotype vectors to evaluate can have a substantial impact on runtime. 
+Option `--max-genotype-combinations` specifies the maximum number of candidate joint genotype vectors that must be evaluated by the calling model. If there are more possible candidate joint genotype vectors than this value the algorithm may decide to remove some candidate genotype vectors using heuristics. The number of candidate joint genotype vectors to evaluate can have a substantial impact on runtime. 
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --max-joint-genotypes 100000
+$ octopus -R ref.fa -I reads.bam --max-genotype-combinations 100000
 ```
 
 **Notes**
@@ -1350,12 +1364,12 @@ Command `--disable-inactive-flank-scoring` disables an additional step during ha
 $ octopus -R ref.fa -I reads.bam --disable-inactive-flank-scoring
 ```
 
-### Option `--model-mapping-quality`
+### Command `--dont-model-mapping-quality`
 
-Option `--model-mapping-quality` enables or disables consideration of mapping quality in the haplotype likelihood calculation. This can improve calling accuracy if read mapping qualities are well calibrated.
+Command `--dont-model-mapping-quality` disables consideration of mapping quality in the haplotype likelihood calculation. This can improve calling accuracy if read mapping qualities are well calibrated.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --model-mapping-quality no
+$ octopus -R ref.fa -I reads.bam --dont-model-mapping-quality
 ```
 
 ### Option `--sequence-error-model`
@@ -1373,10 +1387,18 @@ $ octopus -R ref.fa -I reads.bam --sequence-error-model /path/to/my/error.model 
 
 ### Option `--max-indel-errors`
 
-Option `--max-indel-errors` specifies the maximum number of indel errors in an individual read fragement that can be accuratly modelled by the haplotype likelihood model. Larger values usually require greater computational resources (determined by your systems available SIMD instructions).
+Option `--max-indel-errors` specifies the maximum number of indel errors in an individual read fragment that can be accuretely modelled by the haplotype likelihood model. Larger values usually require greater computational resources (determined by your systems available SIMD instructions).
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --max-indel-errors 32
+```
+
+### Command `--use-wide-hmm-scores`
+
+Command `--use-wide-hmm-scores` sets the score variable computed by the pair HMM for haplotype likelihoods to 32 bits (the default is 16 bits). This can avoid score overflow in long noisy reads, but will slow does the computation.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --use-wide-hmm-scores
 ```
 
 ### Option `--max-vb-seeds`
@@ -1407,11 +1429,19 @@ Option `--min-phase-score` specifies the minimum phase score (`PQ` in VCF) requi
 $ octopus -R ref.fa -I reads.bam --min-phase-score 5
 ```
 
+### Command `--disable-early-phase-detection`
+
+Command `--disable-early-phase-detection` prevents the phasing algorithm being applied to partially resolved haplotype blocks, which can lead to removal of complete phased segments from the head of the current haplotype block. This heuristic can prevent discontiguous phase blocks being resolved, which are more likely in some data (e.g. linked reads).
+
+```shell
+$ octopus -R ref.fa -I reads.bam --disable-early-phase-detection
+```
+
 ## Cancer variant calling options
 
-### Option `--normal-sample`
+### Option `--normal-samples`
 
-Option `--normal-sample` specifies which of the input samples is the normal sample for tumour-normal paired analysis.
+Option `--normal-samples` specifies which of the input samples are normal samples for tumour-normal paired analysis.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam -N NORMAL
@@ -1423,26 +1453,26 @@ $ octopus -R ref.fa -I reads.bam -N NORMAL
 
 ### Option `--max-somatic-haplotypes`
 
-Option `--max-somatic-haplotypes` specifies the maximum number of unique haplotypes containing somatic variation that can be modelled by the somatic genotype model. If there are more true somatic haplotypes present in the input data than this value then the model will not accuratly fit the data and true somatic variants may not be called, however, larger values substantially increase the computational complexity of the model and potentially increase the false positive rate.
+Option `--max-somatic-haplotypes` specifies the maximum number of unique haplotypes containing somatic variation that can be modelled by the somatic genotype model. If there are more true somatic haplotypes present in the input data than this value then the model will not accuretely fit the data and true somatic variants may not be called, however, larger values substantially increase the computational complexity of the model and potentially increase the false positive rate.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --max-somatic-haplotypes 3
 ```
 
-### Option `--somatic-snv-mutation-rate`
+### Option `--somatic-snv-prior`
 
-Option `--somatic-snv-mutation-rate` specifies the somatic SNV mutation rate, per megabase pair, for the samples under consideration.
+Option `--somatic-snv-prior` specifies the somatic SNV mutation prior probability for the samples under consideration.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --somatic-snv-mutation-rate 1e-7
+$ octopus -R ref.fa -I reads.bam --somatic-snv-prior 1e-7
 ```
 
-### Option `--somatic-indel-mutation-rate`
+### Option `--somatic-indel-prior`
 
-Option `--somatic-indel-mutation-rate` specifies the somatic INDEL mutation rate, per megabase pair, for the samples under consideration.
+Option `--somatic-indel-prior` specifies the somatic INDEL mutation prior probability for the samples under consideration.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --somatic-indel-mutation-rate 1e-7
+$ octopus -R ref.fa -I reads.bam --somatic-indel-prior 1e-7
 ```
 
 ### Option `--min-expected-somatic-frequency`
@@ -1467,7 +1497,7 @@ $ octopus -R ref.fa -I reads.bam -N NORMAL --min-credible-somatic-frequency 0.00
 
 ### Option `--tumour-germline-concentration`
 
-Option `--tumour-germline-concentration` sets the Dirichlet concentration parameter for the germline haplotypes of tumour samples. Larger values concentrate more prior probability mass on equal frequencies of germline haplotypes and also increase prior mass on low VAFs for somatic haplotypes. This can help the model correctly classify somatic variation when the normal sample is not informative (or not present), but also reduces sensitivity to somatic variaton with larger VAFs.
+Option `--tumour-germline-concentration` sets the Dirichlet concentration parameter for the germline haplotypes of tumour samples. Larger values concentrate more prior probability mass on equal frequencies of germline haplotypes and also increase prior mass on low VAFs for somatic haplotypes. This can help the model correctly classify somatic variation when the normal sample is not informative (or not present), but also reduces sensitivity to somatic variation with larger VAFs.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam -N NORMAL --tumour-germline-concentration 5
@@ -1483,7 +1513,7 @@ $ octopus -R ref.fa -I reads.bam -N NORMAL --somatic-credible-mass 0.99
 
 ### Option `--min-somatic-posterior`
 
-Option `--min-somatic-posterior` specifies the minimum posterior probability (phred scale) required to call a candidate variant as a somatic mutation.
+Option `--min-somatic-posterior` specifies the minimum posterior probability (Phred scale) required to call a candidate variant as a somatic mutation.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam -N NORMAL --min-somatic-posterior 1
@@ -1536,25 +1566,25 @@ $ octopus -R ref.fa -I reads.bam -M mother -F father
 
 * Specifying this option will automatically activate the `trio` calling model.
 
-### Option `--denovo-snv-mutation-rate`
+### Option `--denovo-snv-prior`
 
-Option `--denovo-snv-mutation-rate` specifies the *de novo* SNV mutation rate, per megabase pair, for the samples under consideration.
+Option `--denovo-snv-prior` specifies the *de novo* SNV mutation prior probability for the samples under consideration.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --ped trio.ped --denovo-snv-mutation-rate 1e-7
+$ octopus -R ref.fa -I reads.bam --ped trio.ped --denovo-snv-prior 1e-7
 ```
 
-### Option `--denovo-indel-mutation-rate`
+### Option `--denovo-indel-prior`
 
-Option `--denovo-indel-mutation-rate` specifies the *de novo* INDEL mutation rate, per megabase pair, for the samples under consideration.
+Option `--denovo-indel-prior` specifies the *de novo* INDEL mutation prior probability for the samples under consideration.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --ped trio.ped --denovo-indel-mutation-rate 1e-8
+$ octopus -R ref.fa -I reads.bam --ped trio.ped --denovo-indel-prior 1e-8
 ```
 
 ### Option `--min-denovo-posterior`
 
-Option `--min-denovo-posterior` specifies the minimum posterior probability (phred scale) required to call a candidate variant as a *de novo* mutation.
+Option `--min-denovo-posterior` specifies the minimum posterior probability (Phred scale) required to call a candidate variant as a *de novo* mutation.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --ped trio.ped --min-denovo-posterior 2
@@ -1588,22 +1618,70 @@ Option `--min-clone-frequency` specifies the lower-bound Variant Allele Frequenc
 $ octopus -R ref.fa -I reads.bam --caller polyclone --min-clone-frequency 0.05
 ```
 
-## Cell variant calling options
+### Option `--clone-prior`
 
-### Option `--max-phylogeny-size`
-
-Option `--max-phylogeny-size` specifies the maximum number of nodes in the phylogenetic tree infered by the `cell` calling model.
+Option `--clone-prior` sets the prior probability for each new clone proposed by the model
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --caller cell --max-phylogeny-size 5
+$ octopus -R ref.fa -I reads.bam --caller polyclone --clone-prior 0.1
+```
+
+### Option `--clone-concentration`
+
+Option `--clone-concentration ` sets the concentration parameter for the symmetric Dirichlet distribution used to model clone frequencies
+
+```shell
+$ octopus -R ref.fa -I reads.bam --caller polyclone --clone-concentration 10
+```
+
+## Cell variant calling options
+
+### Option `--max-copy-loss`
+
+Option `--max-copy-loss` specifies the maximum number of germline haplotypes losses that can be considered by the model.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --caller cell --max-copy-loss 1
+```
+
+### Option `--max-copy-gains`
+
+Option `--max-copy-gains ` specifies the maximum number of haplotypes gains that can be considered by the model.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --caller cell --max-copy-gains 1
+```
+
+### Option `--somatic-cnv-prior`
+
+Option `--somatic-cnv-prior ` sets the prior probability of a loci having a copy-number change.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --caller cell --somatic-cnv-prior 1e-10
 ```
 
 ### Option `--dropout-concentration`
 
-Option `--dropout-concentration` sets the Dirichlet concentration prior on haplotype frequencies. The higher the concentration parameter, the more probability mass around the centre of the distribution (0.5 for diploid). Lowering the concentration parameter means there’s more mass on extreme frequencies, which in turn means the model is less sensitive to dropout, but also less sensitive to real somatic variation. Setting to unity would put a uniform prior on frequencies.
+Option `--dropout-concentration` sets the default Dirichlet concentration prior on haplotype frequencies. The higher the concentration parameter, the more probability mass around the centre of the distribution (0.5 for diploid). Lowering the concentration parameter means there’s more mass on extreme frequencies, which in turn means the model is less sensitive to dropout, but also less sensitive to real somatic variation. Setting to unity would put a uniform prior on frequencies.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --caller cell --dropout-concentration 0.5
+$ octopus -R ref.fa -I reads.bam --caller cell --dropout-concentration 10
+```
+
+### Option `--sample-dropout-concentration`
+
+Option `--sample-dropout-concentration` sets the Dirichlet concentration prior on haplotype frequencies for a specific sample, otherwise `--dropout-concentration` is used.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --caller cell --sample-dropout-concentration NORMAL=100
+```
+
+### Option `--phylogeny-concentration`
+
+Option `--phylogeny-concentration` sets the symmetric Dirichlet concentration prior on group mixture proportions in each phylogeny. A larger concentration parameter implies a more even distribution of samples across the tree.
+
+```shell
+$ octopus -R ref.fa -I reads.bam --caller cell --phylogeny-concentration 10
 ```
 
 ## Variant filtering options
@@ -1705,4 +1783,12 @@ Option `--min-forest-quality` specifies the random forest minimum quality score 
 
 ```shell
 $ octopus -R ref.fa -I reads.bam --min-forest-quality 7
+```
+
+### Command `--use-germline-forest-for-somatic-normals`
+
+Command `--use-germline-forest-for-somatic-normals` specifies that the forest model given to `--forest-model` should be used to score normal sample genotypes for in somatic records, rather than the forest model given to `--somatic-forest-model`.
+
+```shell
+$ octopus -R ref.fa -I normal.bam tumour.bam -N NORMAL --forest germline.forest --somatic-forest somatic.forest -o calls.vcf --use-germline-forest-for-somatic-normals
 ```
