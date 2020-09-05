@@ -2,14 +2,14 @@ Octopus can be built and installed on most Unix based systems (Linux, OS X). Win
 
 ### TL;DR
 
-Is the recommend way to install Octopus for most users is:
+The recommend way to install Octopus for most users is:
 
 ```shell
 $ git clone -b master https://github.com/luntergroup/octopus.git
 $ octopus/scripts/install.py --dependencies --forests
 ```
 
-You can then add `octopus` to your `PATH`:
+You can then optionally add `octopus` to your `PATH`:
 
 ```shell
 $ echo 'export PATH='$(pwd)'/octopus/bin:$PATH' >> ~/.bash_profile
