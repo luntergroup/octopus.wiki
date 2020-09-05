@@ -56,7 +56,7 @@ The supplied random forest should perform well for the majority of users, howeve
 In addition to Octopus requirements, training new forest models requires the following:
 
 1. A truth set of variants and high-confidence regions (e.g. GIAB, or SynDip).
-2. A working copy of [Ranger](https://github.com/imbs-hl/ranger).
+2. A working copy of [modified Ranger](https://github.com/dancooke/ranger).
 3. A working copy of [RTG Tools](https://www.realtimegenomics.com/products/rtg-tools).
 
 Forest models can be (and ideally should be) trained on multiple examples runs (i.e. a run of Octopus). Each example can itself be calls for a single sample, or joint calls for multiple samples. For joint calls, annotations for each sample with truth data (which may be a subset of the jointly called samples), will be used for training.
@@ -90,7 +90,7 @@ The option `--config` accepts a JSON format configuration file that specifies th
         * `"min_node_size"`: minimum size of a node in the tree (ranger option `--targetpartitionsize`).
         * `"maxdepth"`: maximum depth of each tree (ranger option `--maxdepth`).
 
-For example, a minimal example is:
+A minimal example is:
 
 ```json
 {
