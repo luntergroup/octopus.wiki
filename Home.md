@@ -9,4 +9,4 @@ There are currently six calling models currently available:
 - [polyclone](https://github.com/luntergroup/octopus/wiki/Calling-models:-Polyclone): call variants in samples with an unknown mixture of haploid clones, such a bacteria or viral samples.
 - [cell](https://github.com/luntergroup/octopus/wiki/Calling-models:-Cell): call clonal and subclonal mutations in single cells.
 
-Octopus is currently able to call SNVs, small-medium sized indels, small complex rearrangements, and micro-inversions.
+Octopus is able to call SNVs, small to medium sized indels, and small complex rearrangements.
