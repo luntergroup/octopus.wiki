@@ -1,4 +1,4 @@
-Octopus outputs variants using a simple but rich VCF format (see [user documentation](https://github.com/luntergroup/octopus/blob/develop/doc/manuals/user/octopus-user-manual.pdf) for full details).
+Octopus outputs variants in the [VCF 4.3 format](https://github.com/samtools/hts-specs/blob/master/VCFv4.3.pdf).
 
 #### Phasing
 
@@ -18,19 +18,19 @@ indicates the variants at positions `100` and `200` are phased. While
 1	200	.	G	T	.	.	.	GT:PS	0|1:200
 ```
 
-indicates the variants are unphased.
+indicates the variants are unphased. Note that phase sets may not be contiguous.
 
 #### Overlapping sites
 
-Octopus always splits variants that have unique `REF` alleles. For example, two overlapping deletions are represented like:
+To represent complex multi-allelic loci, Octopus prefers a decompose alleles into multiple records and use the `*` allele to resoolve conflicts. In particular, Octopus always splits variants that have unique `REF` alleles into multiple VCF records. For example, two overlapping deletions are represented like:
 
 ```
 #CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SAMPLE
 1	102738191	.	ATTATTTAT	A,*	.	.	.	GT	1|2
-1	102738191	.	ATTATTTATTTAT	A	.	.	.	GT	.|1
+1	102738191	.	ATTATTTATTTAT	A,*	.	.	.	GT	2|1
 ```
 
-in contrast to how such a site would usually be represented, either:
+in contrast to how such a site would be represented by many other tools, either:
 
 ```
 #CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	NA12878
@@ -46,7 +46,3 @@ which is inconsistent as the reference is deduced in each record, or:
 ```
 
 which is at least consistent, but rapidly becomes unmanageable as the length and number of overlapping variants increases.
-
-Octopus's representation is both succinct and consistent. The `*` allele denotes an upstream deletion, while the `.` in the genotype of the second record indicates the allele is missing due to a previous event. As the records are phased, the called haplotypes can be unambiguously reconstructed when the VCF file is read sequentially.
-
-However, some existing tools will not recognise this format. For example, RTG Tools does not fully support this representation. Therefore, octopus has an option to also produce calls using a more typical VCF format (like the first of the two examples). To request this, use the `--legacy` command line option. This option is only available when outputting calls to a file (i.e. not `stdout`).
