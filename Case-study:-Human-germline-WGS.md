@@ -57,7 +57,7 @@ This should take a few hours.
 
 ### Call variants
 
-We do not recommend pre-processing the raw BWA alignments (e.g. duplicate marking, or base quality score recalibration) as we do not find this provides consistent  improvements in accuracy, and tends to slow down calling as pre-processed reads files can be larger than the originals. As this is human data, the default arguments for octopus should work well. We restrict calling to the autosomes plus X as these are the only contigs present in the validation sets. We also request a 'legacy' VCF file to use for benchmarking (see section on octopus's default VCF format).
+We do not recommend pre-processing the raw BWA alignments (e.g. duplicate marking, or base quality score recalibration) as we do not find this provides consistent  improvements in accuracy, and tends to slow down calling as pre-processed reads files can be larger than the originals. As this is human data, most of the default arguments for octopus should work well; we just specify the [sequence error model](https://github.com/luntergroup/octopus/wiki/How-to:-Use-error-models) and [germline forest](https://github.com/luntergroup/octopus/wiki/Variant-filtering:-Random-Forest):
 
 ```shell
 $ octopus \
@@ -65,10 +65,9 @@ $ octopus \
      -I ~/bam/NA12878.platinum.b37.bam \
      -T 1 to MT \
      --sequence-error-model PCR-FREE.HISEQ-2000 \
-     --forest forests/germline.v0.6.0-beta.forest \
+     --forest forests/germline.v0.7.0.forest \
      -o ~/vcf/NA12878.platinum.b37.octopus.vcf.gz \
-     --threads 20 \
-     --legacy
+     --threads 20
 ```
 
 This should complete in a few hours.
@@ -90,7 +89,7 @@ $ rtg vcfeval \
      --evaluation-regions ~/vcf/giab/HG001_GRCh37_hiconf.bed \
      -c ~/vcf/NA12878.platinum.b37.octopus.legacy.vcf.gz \
      -o ~/eval/NA12878.platinum.b37.octopus.eval \
-     -f FORMAT.RFQUAL \
+     -f RFGQ \
      --ref-overlap
 ```
 
@@ -99,6 +98,6 @@ We see the following results:
 ```shell
 Threshold  True-pos-baseline  True-pos-call  False-pos  False-neg  Precision  Sensitivity  F-measure
 ----------------------------------------------------------------------------------------------------
-    4.770            3680280        3703892       2042      10581     0.9994       0.9971     0.9983
-     None            3681055        3704782       3297       9806     0.9991       0.9973     0.9982
+    5.640            3682897        3707021       1210       7964     0.9997       0.9978     0.9988
+     None            3683602        3707841       4311       7259     0.9988       0.9980     0.9984
 ```
