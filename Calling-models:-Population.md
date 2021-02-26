@@ -26,13 +26,7 @@ and `--contig-ploidies` (`-p`) options
 $ octopus -R hs37d5.fa -I NA12878.bam NA12891.bam NA12892.bam -p X=1
 ```
 
-Octopus sets the organism ploidy to 2 by default and also sets chromosome Y to ploidy 1. X is left as two, so if your samples are all male, you could set `-p X=1`. Octopus cannot currently jointly call samples with different contig ploidies. So
-
-```shell
-$ octopus -R hs37d5.fa -I NA12878.bam NA12891.bam NA12892.bam -p NA12878:X=1 NA12892:X=1
-```
-
-will **not** currently work.
+Octopus sets the organism ploidy to 2 by default and also sets chromosome Y to ploidy 1. X is left as two, so if your samples are all male, you could set `-p X=1`.
 
 #### Performance considerations
 
