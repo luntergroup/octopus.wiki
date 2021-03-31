@@ -134,7 +134,6 @@
     * [Command `--use-wide-hmm-scores`](#command---use-wide-hmm-scores)
     * [Option `--read-linkage`](#option---read-linkage)
     * [Option `--min-phase-score`](#option---min-phase-score)
-    * [Command `--[Command `--use-wide-hmm-scores`](#command---use-wide-hmm-scores)`](#command---[Command `--use-wide-hmm-scores`](#command---use-wide-hmm-scores))
 * [Cancer calling model options](#cancer-variant-calling-options)
     * [Option `--normal-samples`](#option---normal-samples)
     * [Option `--max-somatic-haplotypes`](#option---max-somatic-haplotypes)
