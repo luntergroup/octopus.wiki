@@ -28,16 +28,32 @@ Be aware that without a normal sample, somatic mutation classification power is 
 
 #### VCF output
 
-By default both germline and somatic variants are called, somatic mutations are tagged with the `SOMATIC` INFO field. The `GT` fields for `SOMATIC` variants and any other variants in the same phase set (`PS`) are augmented with the number of unique somatic haplotypes inferred. For example, two segregating somatic haplotypes in a diploid sample would be represented like:
+By default both germline and somatic variants are called, somatic mutations are tagged with the `SOMATIC` INFO field. The `GT` fields for `SOMATIC` variants and any other variants in the same phase set (`PS`) are augmented with the number of unique somatic haplotypes inferred (somatic haplotypes are identified with the `HSS` tag). For example, in the following VCF:
 
 ```
-#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	NA12878
-1	100	.	A	C	.	.	SOMATIC	GT:PS	0|0|0|1:100
-1	150	.	G	T	.	.	.	GT:PS	1|0|1|0:100
-1	200	.	A	AC	.	.	SOMATIC	GT:PS	0|0|1|0:100
+##fileformat=VCFv4.3
+##INFO=<ID=SOMATIC,Number=0,Type=Flag,Description="Record includes a somatic mutation">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=PS,Number=1,Type=String,Description="Phase set">
+##FORMAT=<ID=HSS,Number=.,Type=Integer,Description="Somatic status for each haplotype">
+#CHROM POS ID REF ALT QUAL FILTER INFO FORMAT NORMAL TUMOUR
+1 50  . G  A   . . SOMATIC GT:PS:HSS   0|0:50:0,0    1|0|0:50:1,0,0
+1 100 . A  C   . . SOMATIC GT:PS:HSS   0|0:100:0,0   0|0|0|1:100:0,0,1,1
+1 150 . G  T   . . .       GT:PS:HSS   1|0:100:0,0   1|0|1|0:100:0,0,1,1
+1 200 . A  AC  . . SOMATIC GT:PS:HSS   0|0:100:0,0   0|0|1|0:100:0,0,1,1
+1 250 . TA T   . . .       GT:PS:HSS   1|1:100:0,0   1|1|1|1:100:0,0,1,1
+2 300 . C  A,T . . SOMATIC GT:PS:HSS   0|2:300:0,0   1|0|2:300:1,0,0
+2 350 . G  T   . . .       GT:PS:HSS   0|1:300:0,0   0|0|1:300:1,0,0
+2 400 . T  C   . . SOMATIC GT:PS:HSS   0|0:300:0,0   1|0|0:300:1,0,0
+3 100 . A  C   . . SOMATIC GT:PS:HSS   0|0:100:0,0   0|0|1|1:100:0,0,1,1
+3 150 . C  CC  . . SOMATIC GT:PS:HSS   0|0:100:0,0   0|0|1|0:100:0,0,1,1
+3 200 . G  T   . . .       GT:PS:HSS   0|1:100:0,0   0|1|1|1:100:0,0,1,1
+4 100 . C  T   . . .       GT:PS:HSS   0|1:100:0,0   0|1|1|1:100:0,1,1,0
+4 150 . A  G   . . SOMATIC GT:PS:HSS   0|0:100:0,0   0|0|1|0:100:0,1,1,0
+4 200 . A  G   . . SOMATIC GT:PS:HSS   0|0:100:0,0   0|1|0|0:100:0,1,1,0
 ```
 
-The last two columns in the `GT` fields are the somatic haplotypes; the somatic mutations `A>C` and `A>AC` are phased on different haplotypes, and the somatic mutation `A>AC` is phased with the germline variant `G>T`.
+The first phase set `1:50` includes a simple somatic mutation; it is not phased with any other variants. Downstream of this is another phase block starting at `1:100` that includes 2 germline and 2 somatic variants. The first somatic mutation in this phase set at `1:100` is phased onto the germline haplotype including the reference allele at the germline variant at `1:150`. The second somatic mutation in this phase set is phased with the alternate allele of this germline variant. In the third phase set stating at `2:300` there is a somatic mutation that segregates with a germline variant at the same position, and another somatic mutation which is phased onto the same germline haplotype - the reference. The somatic allele in the multiallelic record is determined by looking at the `HSS` flags (1 indicates somatic), so "C>A" is the somatic mutation in this case. The third phase set starting at `3:100` includes 2 somatic mutations phased onto the same germline haplotype, but the first somatic mutation was inferred to segregate with both the germline allele and somatic allele at `3:150`, suggests linear progression of the C>CC somatic mutation. The last phase set starting at `4:100` includes 2 somatic mutations phased onto the same germline haplotype, but not with each other.
 
 #### `QUAL` vs `PP`
 
