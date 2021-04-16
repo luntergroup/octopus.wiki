@@ -28,6 +28,7 @@ $ octopus -R hs37d5.fa -I normal.bam tumour.bam -N NORMAL \
     --forest resources/forests/germline.forest \
     --somatic-forest resources/forests/somatic.forest
 ```
+
 However, if you are calling somatic variants only (i.e. using the `--somatics-only` flag), then you just need to provide the somatic forest:
 
 ```shell
@@ -55,116 +56,89 @@ The supplied random forest should perform well for the majority of users, howeve
 
 In addition to Octopus requirements, training new forest models requires the following:
 
-1. A truth set of variants and high-confidence regions (e.g. GIAB, or SynDip).
-2. A working copy of [modified Ranger](https://github.com/dancooke/ranger).
-3. A working copy of [RTG Tools](https://www.realtimegenomics.com/products/rtg-tools).
+1. A truth set of variants and high-confidence regions (e.g., GIAB or SynDip).
+2. [Snakemake](https://snakemake.readthedocs.io/en/stable/).
+3. [RTG Tools](https://www.realtimegenomics.com/products/rtg-tools).
 
-Forest models can be (and ideally should be) trained on multiple examples runs (i.e. a run of Octopus). Each example can itself be calls for a single sample, or joint calls for multiple samples. For joint calls, annotations for each sample with truth data (which may be a subset of the jointly called samples), will be used for training.
+Forest models can - and ideally should - be trained on multiple examples runs (i.e., a run of Octopus). Each example can itself be calls for a single sample, or joint calls for multiple samples. For joint calls, each sample is used to generate training data independently, and a subset of samples can be selected.
 
-Training new forests is done using the bundled Python script [train_random_forest.py](https://github.com/luntergroup/octopus/blob/develop/scripts/train_random_forest.py). If the RTG Tools binary `rtg` and the Ranger binary `ranger` are in your path, then the script is invoked like:
+Training new forests is done using the bundled Snakemake script [forest.smk](https://github.com/luntergroup/octopus/blob/develop/scripts/forest.smk). Basic usage is like:
 
 ```shell
-$ train_random_forest.py \
-    --config config.json \
-    --output /path/to/results \
-    --threads 20 \
-    --kind germline # [default] or somatic
+$ snakemake \
+    --snakefile forest.smk \
+    --configfile config.yaml \
+    --cores 20
 ```
 
-The option `--config` accepts a JSON format configuration file that specifies the training data and setup. The format of the config file is:
+You can of course use any [Snakemake option](https://snakemake.readthedocs.io/en/stable/api_reference/snakemake.html). Note that the RTG Tools binary `rtg` must be in your path.
 
-* `"truths"` is a dictionary of truth sets, the key being some unique label (e.g. `"SAMPLE1.truth"`). The label does **not** need to correspond to the sample name. Each truth set contains a sub dictionary with `"vcf"` and `"bed"` value pairs corresponding to the truth variants and high confidence regions, respectively.
-* "examples" is a list of examples to use. Each example is dictionary with the following fields:
-    - `"reference"`: the reference fasta file. [**required**]
-    - '"reads"': A list of BAM files to use. The list may be omitted if a single BAM is used. [default none]
-    - `"truth"`: Either the label of the truth set for single sample calling, or a dictionary of sample-truth pairs, where the key is the sample name (in the BAM file), and the value is one of the keys in `"truths"`. [**required**]
-    - `"calling_regions"`: A bed file to use for calling (i.e. sets option `--regions-file`). [default none]
-    - `"octopus_config"`: An octopus config file to use (i.e. sets options `--config`). Note that the config file should not set any of `--reference`, `--reads`, `--reads-file`, `--regions`, '--regions-file` as these are set automatically. [default none]
-    - `"octopus_vcf"`: An octopus VCF to use. If the `"reads"` key is set then the VCF will be used to generate new annotations using the provided reads, if `"reads"` is not set then it is assumed that the provided VCF is already annotated with all required forest measures. This provides is a quick way to merge training runs without having to recall/reannotate everything. [default none]
-    - `"tp_fraction"`: The fraction of true positive calls to use for training. [default 1]
-    - `"fp_fraction"`: The fraction of false positive calls to use for training. [default 1]
-* `"training"` is a dictionary of forest training setting, there are optional two sub-directories:
-    - `"cross_validation_fraction"`: the fraction of calls to use for cross-validation.
-    - `"hyperparameters"`: a list of hyperparameters to use for cross-validation. Each hyperparameter set can specify:
-        * `"trees"`: the number of trees to use (ranger option `--ntrees`).
-        * `"min_node_size"`: minimum size of a node in the tree (ranger option `--targetpartitionsize`).
-        * `"maxdepth"`: maximum depth of each tree (ranger option `--maxdepth`).
+The configuration file (YAML or JSON format) provided to Snakemake specifies the training data and setup. The format of the config file is:
+
+* `truths` is a dictionary of truth sets, the key being some unique label (e.g. `SAMPLE1.truth`). The label does **not** need to correspond to the sample name. Each truth set contains a sub dictionary with `vcf` and `bed` value pairs corresponding to the truth variants and high confidence regions, respectively.
+* examples is a list of examples to use. Each example is dictionary with the following fields:
+    - `name`: the filename prefix to use for this example. If this is not specified then the name is automatically set by concatenating input BAM names. However, this can result in long filenames that may cause OS errors if many inputs are used.
+    - `reference`: the reference fasta file. [**required**]
+    - 'reads': A list of BAM files to use. The list may be omitted if a single BAM is used. [default none]
+    - `truth`: Either the label of the truth set for single sample calling, or a dictionary of sample-truth pairs, where the key is the sample name (in the BAM file), and the value is one of the keys in `truths`. [**required**]
+    - `regions`: A bed file to use for calling (i.e. sets option `--regions-file`). [default none]
+    - `options`: Additional options to pass to the octopus command.
+    - `tp_fraction`: The fraction of true positive calls to use for training. [default 1]
+    - `fp_fraction`: The fraction of false positive calls to use for training. [default 1]
+    - `threads`: How many threads to use for analysis in this run.
+* `training` is a dictionary of forest training setting:
+    - `training_fraction`: the fraction of calls to use for training.
+    - `hyperparameters`:the random forest hyperparameters to use for training:
+        * `trees`: the number of trees to use (ranger option `--ntrees`).
+        * `min_node_size`: minimum size of a node in the tree (ranger option `--targetpartitionsize`).
+        * `maxdepth`: maximum depth of each tree (ranger option `--maxdepth`).
 
 A minimal example is:
 
-```json
-{
-    "reference": "/path/to/reference.fa",
-    "reads": "/path/to/reads.bam",
-    "truth": "GIAB//GRCh38//HG001"
-}
+```yaml
+examples:
+    -
+        reference: /path/to/reference.fa
+        reads: /path/to/reads.bam
+        truth: GIAB//GRCh38//HG001
 ```
 
-Here, `"truth"` is set to a special label `"GIAB//GRCh38//HG001"`. The script accepts special labels like this for any of the GIAB truth sets - it will download all the required truth data. A more detailed example is: 
+Here, `truth` is set to a special label `GIAB//GRCh38//HG001`. The script accepts special labels like this for any of the GIAB truth sets - it will download all the required truth data. A more detailed example is: 
 
-```json
-{
-    "truths": {
-        "SAMPLE1.truth": {
-            "vcf": "/path/to/truth/variants/sample1.vcf.gz",
-            "bed": "/path/to/truth/variants/sample1.bed"
-        },
-        "SAMPLE2.truth": {
-            "vcf": "/path/to/truth/variants/sample2.vcf.gz",
-            "bed": "/path/to/truth/variants/sample2.bed"
-        },
-    },
-    "examples": [
-        {
-            "reference": "/path/to/reference.fa",
-            "reads": "/path/to/reads1.bam",
-            "truth": "SAMPLE1.truth"
-        },
-        {
-            "reference": "/path/to/reference.fa",
-            "reads": [
-                "/path/to/reads1.bam",
-                "/path/to/reads2.bam"
-            ],
-            "truth": {
-                "SAMPLE1": "SAMPLE1.truth",
-                "SAMPLE2": "SAMPLE2.truth"
-            },
-            "calling_regions": "/path/to/calling/regions.bed",
-            "octopus_config": "/path/to/octopus/config.txt"
-        },
-        {
-            "reference": "/path/to/reference.fa",
-            "truth": "SAMPLE2.truth",
-            "octopus_vcf": "/path/to/octopus/annotated/calls.vcf.gz"
-        },
-    ],
-    "training": {
-        "cross_validation_fraction": 0.2,
-        "hyperparameters": [
-            {
-                "trees": 500,
-                "min_node_size": 10
-            },
-            {
-                "trees": 500,
-                "min_node_size": 20
-            },
-            {
-                "trees": 500,
-                "max_depth": 10
-            },
-            {
-                "trees": 500,
-                "max_depth": 20
-            },
-            {
-                "trees": 200,
-                "max_depth": 10
-            }
-        ]
-    }
-}
+```yaml
+truths:
+    SAMPLE1.truth:
+        vcf: /path/to/truth/variants/sample1.vcf.gz
+        bed: /path/to/truth/variants/sample1.bed
+    SAMPLE2.truth:
+        vcf: /path/to/truth/variants/sample2.vcf.gz
+        bed: /path/to/truth/variants/sample2.bed
+examples:
+    -
+        reference: /path/to/reference.fa
+        reads: /path/to/reads1.bam
+        truth: SAMPLE1.truth
+        tp_fraction: 0.5
+        fp_fraction: 1
+        threads: 10
+    -
+        name: joint
+        reference: /path/to/reference.fa
+        reads:
+            - /path/to/reads1.bam
+            - /path/to/reads2.bam
+        regions: /path/to/calling/regions.bed
+        truth:
+            SAMPLE1: SAMPLE1.truth
+            SAMPLE2: SAMPLE2.truth
+        options: --config /path/to/octopus/octopus.config
+        threads: 20
+training:
+    training_fraction: 0.25
+    hyperparameters:
+        -
+            trees: 200
+            min_node_size: 20
 ```
 
 The default behaviour of the script is to use all calls for training, however if the option `--kind=somatic` is used then only variants called `SOMATIC` are used for training. This can be used to generate somatic forests.
