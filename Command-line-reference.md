@@ -61,10 +61,9 @@
     * [Option `--duplicate-read-detection-policy`](#option---duplicate-read-detection-policy)
     * [Command `--allow-secondary-alignments`](#command---allow-secondary-alignments)
     * [Command `--allow-supplementary-alignments`](#command---allow-supplementary-alignments)
-    * [Command `--no-reads-with-decoy-supplementary-alignments`](#command---no-reads-with-decoy-supplementary-alignments)
-    * [Command `--allow-reads-with-good-decoy-supplementary-alignments`](#command---allow-reads-with-good-decoy-supplementary-alignments)
-    * [Command `--no-reads-with-unplaced-or-unlocalized-supplementary-alignments`](#command---no-reads-with-unplaced-or-unlocalized-supplementary-alignments)
-    * [Command `--allow-reads-with-good-unplaced-or-unlocalized-supplementary-alignments`](#command---allow-reads-with-good-unplaced-or-unlocalized-supplementary-alignments)
+    * [Option `--max-decoy-supplementary-alignment-mapping-quality`](#option---max-decoy-supplementary-alignment-mapping-quality)
+    * [Option `--max-unplaced-supplementary-alignment-mapping-quality`](#option---max-unplaced-supplementary-alignment-mapping-quality)
+    * [Option `--max-unlocalized-supplementary-alignment-mapping-quality`](#option---max-unlocalized-supplementary-alignment-mapping-quality)
     * [Command `--no-reads-with-unmapped-segments`](#command---no-reads-with-unmapped-segments)
     * [Command `--no-reads-with-distant-segments`](#command---no-reads-with-distant-segments)
     * [Command `--no-adapter-contaminated-reads`](#command---no-adapter-contaminated-reads)
@@ -793,36 +792,28 @@ Command `--allow-supplementary-alignments` disables the filter that removes read
 $ octopus -R ref.fa -I reads.bam --allow-supplementary-alignments
 ```
 
-### Command `--no-reads-with-decoy-supplementary-alignments`
+### Option `--max-decoy-supplementary-alignment-mapping-quality`
 
-Command `--no-reads-with-decoy-supplementary-alignments` actives the read filter that removes any reads with supplementary alignments (i.e. `SA` SAM tag) to decoy contigs.
+Option `--max-decoy-supplementary-alignment-mapping-quality` removes any reads with supplementary alignments (i.e. `SA` SAM tag) to decoy contigs with mapping quality greater than the specified value.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --no-reads-with-decoy-supplementary-alignments
+$ octopus -R ref.fa -I reads.bam --max-decoy-supplementary-alignment-mapping-quality 20
 ```
 
-### Command `--allow-reads-with-good-decoy-supplementary-alignments`
+### Option `--max-unplaced-supplementary-alignment-mapping-quality`
 
-Command `--allow-reads-with-good-decoy-supplementary-alignments` disables the filter that removes reads with supplementary alignments (i.e. `SA` SAM tag) to decoy contigs with high mapping quality ([`--min-mapping-quality`](#option--min-mapping-quality)).
+Command `--max-unplaced-supplementary-alignment-mapping-quality removes reads with supplementary alignments (i.e. `SA` SAM tag) to unplaced contigs with mapping quality greater than the specified value.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --allow-reads-with-good-decoy-supplementary-alignments
+$ octopus -R ref.fa -I reads.bam --max-unplaced-supplementary-alignment-mapping-quality 20
 ```
 
-### Command `--no-reads-with-unplaced-or-unlocalized-supplementary-alignments`
+### Option `--max-unlocalized-supplementary-alignment-mapping-quality`
 
-Command `--no-reads-with-unplaced-or-unlocalized-supplementary-alignments` actives the read filter that removes any reads with supplementary alignments (i.e. `SA` SAM tag) to unplaced or unlocalized contigs.
-
-```shell
-$ octopus -R ref.fa -I reads.bam --no-reads-with-unplaced-or-unlocalized-supplementary-alignments
-```
-
-### Command `--allow-reads-with-good-unplaced-or-unlocalized-supplementary-alignments`
-
-Command `--allow-reads-with-good-unplaced-or-unlocalized-supplementary-alignments` disables the filter that removes reads with supplementary alignments (i.e. `SA` SAM tag) to unplaced or  unlocalized contigs with high mapping quality ([`--min-mapping-quality`](#option--min-mapping-quality)).
+Command `--max-unlocalized-supplementary-alignment-mapping-quality` removes reads with supplementary alignments (i.e. `SA` SAM tag) to unlocalized contigs with mapping quality greater than the specified value.
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --allow-reads-with-good-unplaced-or-unlocalized-supplementary-alignments
+$ octopus -R ref.fa -I reads.bam --max-unlocalized-supplementary-alignment-mapping-quality 20
 ```
 
 ### Command `--no-reads-with-unmapped-segments`
