@@ -1159,10 +1159,10 @@ $ octopus -R ref.fa -I reads.bam --backtrack-level NORMAL
 
 ### Option `--min-protected-haplotype-posterior`
 
-Option `--min-protected-haplotype-posterior` specifies the minimum posterior probability (phred scale) that a haplotype is present in the samples (according to the calling model) for the haplotype to avoid being removed from consideration; haplotypes with posterior probability less than this may be filtered. Increasing the value of this option results in a greater number of haplotypes being filtered, allowing the haplotype tree to grow to include more candidate alleles, and reducing computational complexity. However, larger values also increase the chance that a true haplotype is incorrectly discarded. 
+Option `--min-protected-haplotype-posterior` specifies the minimum posterior probability that a haplotype is present in the samples (according to the calling model) for the haplotype to avoid being removed from consideration; haplotypes with posterior probability less than this may be filtered. Increasing the value of this option results in a greater number of haplotypes being filtered, allowing the haplotype tree to grow to include more candidate alleles, and reducing computational complexity. However, larger values also increase the chance that a true haplotype is incorrectly discarded. 
 
 ```shell
-$ octopus -R ref.fa -I reads.bam --min-protected-haplotype-posterior 150
+$ octopus -R ref.fa -I reads.bam --min-protected-haplotype-posterior 1e-5
 ```
 
 ### Command `--dont-protect-reference-haplotype`
