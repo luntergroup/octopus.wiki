@@ -174,8 +174,8 @@
     * [Command `--keep-unfiltered-calls`](#command---keep-unfiltered-calls)
     * [Option `--annotations`](#option---annotations)
     * [Option `--filter-vcf`](#option---filter-vcf)
-    * [Option `--forest-file`](#option---forest-file)
-    * [Option `--somatic-forest-file`](#option---somatic-forest-file)
+    * [Option `--forest-model`](#option---forest-model)
+    * [Option `--somatic-forest-model`](#option---somatic-forest-model)
     * [Option `--min-forest-quality`](#option---min-forest-quality)
     * [Command `--use-germline-forest-for-somatic-normals`](#command---use-germline-forest-for-somatic-normals)
 
@@ -1748,23 +1748,23 @@ Option `--filter-vcf` specifies an Octopus VCF file to filter. No calling is per
 $ octopus -R ref.fa -I reads.bam --filter-vcf calls.bcf
 ```
 
-### Option `--forest-file`
+### Option `--forest-model`
 
-Option `--forest-file` enables [random forest variant filtering](https://github.com/luntergroup/octopus/wiki/Variant-filtering:-Random-Forest). The argument to the option is a ranger forest file.
+Option `--forest-model` enables [random forest variant filtering](https://github.com/luntergroup/octopus/wiki/Variant-filtering:-Random-Forest). The argument to the option is a ranger forest file.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam \
-	--forest-file octopus/resources/forests/germline.v0.6.3-beta.forest
+	--forest-model octopus/resources/forests/germline.v0.6.3-beta.forest
 ```
 
-### Option `--somatic-forest-file`
+### Option `--somatic-forest-model`
 
-Option `--somatic-forest-file` enables [random forest variant filtering](https://github.com/luntergroup/octopus/wiki/Variant-filtering:-Random-Forest) for somatic variants. The argument to the option is a ranger forest file.
+Option `--somatic-forest-model` enables [random forest variant filtering](https://github.com/luntergroup/octopus/wiki/Variant-filtering:-Random-Forest) for somatic variants. The argument to the option is a ranger forest file.
 
 ```shell
 $ octopus -R ref.fa -I reads.bam -N NORMAL \
-	--forest-file octopus/resources/forests/germline.v0.6.3-beta.forest
-	--somatic-forest-file octopus/resources/forests/somatic.v0.6.3-beta.forest
+	--forest-model octopus/resources/forests/germline.v0.6.3-beta.forest
+	--somatic-forest-model octopus/resources/forests/somatic.v0.6.3-beta.forest
 ```
 
 ### Option `--min-forest-quality`
